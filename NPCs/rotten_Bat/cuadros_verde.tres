@@ -1,0 +1,374 @@
+[gd_resource type="SpriteFrames" load_steps=50 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Vuelo (34x28).png" id="hoja_0"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Dormido (34x28).png" id="hoja_1"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Despierta (34x28).png" id="hoja_2"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Picada (34x28).png" id="hoja_3"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Mordida (34x28).png" id="hoja_4"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Hit (34x28).png" id="hoja_5"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Dead (34x28).png" id="hoja_6"]
+[ext_resource type="Texture2D" path="res://sprites/rotten_Bat/verde/Aviso (34x28).png" id="hoja_aviso"]
+
+[sub_resource type="AtlasTexture" id="cuadro_4_0"]
+atlas = ExtResource("hoja_4")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_4_1"]
+atlas = ExtResource("hoja_4")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_4_2"]
+atlas = ExtResource("hoja_4")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_4_3"]
+atlas = ExtResource("hoja_4")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_4_4"]
+atlas = ExtResource("hoja_4")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_1"]
+atlas = ExtResource("hoja_6")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_2"]
+atlas = ExtResource("hoja_6")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_3"]
+atlas = ExtResource("hoja_6")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_4"]
+atlas = ExtResource("hoja_6")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_5"]
+atlas = ExtResource("hoja_6")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_0"]
+atlas = ExtResource("hoja_2")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_1"]
+atlas = ExtResource("hoja_2")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_2"]
+atlas = ExtResource("hoja_2")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_3"]
+atlas = ExtResource("hoja_2")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_4"]
+atlas = ExtResource("hoja_2")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_5"]
+atlas = ExtResource("hoja_2")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_0"]
+atlas = ExtResource("hoja_1")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_1"]
+atlas = ExtResource("hoja_1")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_2"]
+atlas = ExtResource("hoja_1")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_3"]
+atlas = ExtResource("hoja_1")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_4"]
+atlas = ExtResource("hoja_1")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_5"]
+atlas = ExtResource("hoja_1")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_0"]
+atlas = ExtResource("hoja_5")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_1"]
+atlas = ExtResource("hoja_5")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_0"]
+atlas = ExtResource("hoja_0")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_1"]
+atlas = ExtResource("hoja_0")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_2"]
+atlas = ExtResource("hoja_0")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_3"]
+atlas = ExtResource("hoja_0")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_4"]
+atlas = ExtResource("hoja_0")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_5"]
+atlas = ExtResource("hoja_0")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_6"]
+atlas = ExtResource("hoja_0")
+region = Rect2(204, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_7"]
+atlas = ExtResource("hoja_0")
+region = Rect2(238, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_3_0"]
+atlas = ExtResource("hoja_3")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_3_1"]
+atlas = ExtResource("hoja_3")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_3_2"]
+atlas = ExtResource("hoja_3")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_3_3"]
+atlas = ExtResource("hoja_3")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_0"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_1"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_2"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_3"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_4"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(136, 0, 34, 28)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_4_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_4_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_4_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_4_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_4_4")
+}],
+"loop": false,
+"name": &"pig_Attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aviso_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_4")
+}],
+"loop": true,
+"name": &"pig_Aviso",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_6_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_6_2")
+}],
+"loop": true,
+"name": &"pig_Cae",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_6_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_6_4")
+}, {
+"duration": 4.0,
+"texture": SubResource("cuadro_6_5")
+}],
+"loop": false,
+"name": &"pig_Dead",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2_5")
+}],
+"loop": false,
+"name": &"pig_Despierta",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_5")
+}],
+"loop": true,
+"name": &"pig_Dormido",
+"speed": 4.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_5_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_5_1")
+}],
+"loop": false,
+"name": &"pig_Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_7")
+}],
+"loop": true,
+"name": &"pig_Idle",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_3_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_3_3")
+}],
+"loop": true,
+"name": &"pig_Picada",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_7")
+}],
+"loop": true,
+"name": &"pig_Run",
+"speed": 11.0
+}]

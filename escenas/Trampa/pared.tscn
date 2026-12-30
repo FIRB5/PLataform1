@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://u1lgyd114w60"]
+
+[ext_resource type="Script" uid="uid://k2cft3wpvyii" path="res://escenas/Trampa/pared.gd" id="1_k4rya"]
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="1_piqdh"]
+[ext_resource type="Shader" uid="uid://bbxi2e4hdc2y5" path="res://shaders/shader_trampa.tres" id="2_2fcsc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fcsc"]
+friction = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bn8vb"]
+shader = ExtResource("2_2fcsc")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4rya"]
+atlas = ExtResource("1_piqdh")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2fcsc"]
+size = Vector2(16, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4rya"]
+size = Vector2(8, 17)
+
+[node name="pared_trampa" type="RigidBody2D"]
+collision_mask = 5
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_2fcsc")
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_k4rya")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_bn8vb")
+position = Vector2(2.1250002, -1.6250004)
+scale = Vector2(0.98437506, 1.0468749)
+texture = SubResource("AtlasTexture_k4rya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, -1.5)
+shape = SubResource("RectangleShape2D_2fcsc")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(80, 0)
+collision_mask = 5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(6, -1.5)
+shape = SubResource("RectangleShape2D_k4rya")

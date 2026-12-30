@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Antorcha/antorcha.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://escenas/Antorcha/Dibujos/pared_rojo.tres" id="dibujo"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/resplandor_rojo (48x48).png" id="resplandor"]
+[ext_resource type="Texture2D" path="res://sprites/bola_fuego.png" id="chispa"]
+
+[sub_resource type="RectangleShape2D" id="zona"]
+size = Vector2(24, 48)
+
+[node name="Antorcha" type="Node2D"]
+z_index = -1
+script = ExtResource("script")
+
+[node name="Resplandor" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -26)
+texture = ExtResource("resplandor")
+hframes = 8
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -24)
+sprite_frames = ExtResource("dibujo")
+animation = &"encendida"
+
+[node name="Chispa" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+texture_filter = 1
+texture = ExtResource("chispa")
+hframes = 6
+
+[node name="Zona" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zona"]
+position = Vector2(0, -24)
+shape = SubResource("zona")

@@ -1,0 +1,173 @@
+[gd_resource type="SpriteFrames" load_steps=23 format=3 uid="uid://cuy6cmdapo328"]
+
+[ext_resource type="Texture2D" uid="uid://b2nowd81dchf6" path="res://sprites/Antorchas/puerco_azul (32x48).png" id="hoja"]
+
+[sub_resource type="AtlasTexture" id="apagada_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_1"]
+atlas = ExtResource("hoja")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_2"]
+atlas = ExtResource("hoja")
+region = Rect2(64, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_3"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_4"]
+atlas = ExtResource("hoja")
+region = Rect2(128, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="dar_5"]
+atlas = ExtResource("hoja")
+region = Rect2(160, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_1"]
+atlas = ExtResource("hoja")
+region = Rect2(32, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_2"]
+atlas = ExtResource("hoja")
+region = Rect2(64, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_3"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_4"]
+atlas = ExtResource("hoja")
+region = Rect2(128, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encender_5"]
+atlas = ExtResource("hoja")
+region = Rect2(160, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_1"]
+atlas = ExtResource("hoja")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_2"]
+atlas = ExtResource("hoja")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_3"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_4"]
+atlas = ExtResource("hoja")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_5"]
+atlas = ExtResource("hoja")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_6"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="encendida_7"]
+atlas = ExtResource("hoja")
+region = Rect2(224, 0, 32, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("apagada_0")
+}],
+"loop": true,
+"name": &"apagada",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dar_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("dar_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("dar_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("dar_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("dar_5")
+}],
+"loop": false,
+"name": &"dar",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("encender_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("encender_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("encender_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("encender_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("encender_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("encender_5")
+}],
+"loop": false,
+"name": &"encender",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("encendida_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("encendida_7")
+}],
+"loop": true,
+"name": &"encendida",
+"speed": 10.0
+}]

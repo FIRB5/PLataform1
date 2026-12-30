@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://ci1cj1ofii6tg"]
+
+[ext_resource type="Texture2D" uid="uid://dns138o8i8rii" path="res://sprites/brown_Pig/Efecto_revivir (34x28).png" id="hoja_0"]
+
+[sub_resource type="AtlasTexture" id="cuadro_0_0"]
+atlas = ExtResource("hoja_0")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_1"]
+atlas = ExtResource("hoja_0")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_2"]
+atlas = ExtResource("hoja_0")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_3"]
+atlas = ExtResource("hoja_0")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_4"]
+atlas = ExtResource("hoja_0")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_5"]
+atlas = ExtResource("hoja_0")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_6"]
+atlas = ExtResource("hoja_0")
+region = Rect2(204, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_7"]
+atlas = ExtResource("hoja_0")
+region = Rect2(238, 0, 34, 28)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_7")
+}],
+"loop": false,
+"name": &"luz",
+"speed": 8.0
+}]

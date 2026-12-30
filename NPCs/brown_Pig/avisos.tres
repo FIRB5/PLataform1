@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3 uid="uid://ll0gpn2ekqsd"]
+
+[ext_resource type="Texture2D" uid="uid://dbn1yp1i07na3" path="res://sprites/brown_Pig/Alerta (12x12).png" id="hoja_0"]
+[ext_resource type="Texture2D" uid="uid://23onwnycci31" path="res://sprites/brown_Pig/Perdido (12x12).png" id="hoja_1"]
+
+[sub_resource type="AtlasTexture" id="cuadro_0_0"]
+atlas = ExtResource("hoja_0")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_1"]
+atlas = ExtResource("hoja_0")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_2"]
+atlas = ExtResource("hoja_0")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_3"]
+atlas = ExtResource("hoja_0")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_0"]
+atlas = ExtResource("hoja_1")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_1"]
+atlas = ExtResource("hoja_1")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_2"]
+atlas = ExtResource("hoja_1")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_3"]
+atlas = ExtResource("hoja_1")
+region = Rect2(36, 0, 12, 12)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_3")
+}],
+"loop": false,
+"name": &"alerta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_3")
+}],
+"loop": false,
+"name": &"perdido",
+"speed": 5.0
+}]

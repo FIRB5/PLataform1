@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://NPCs/ghost_Pig/ghost_pig.tscn" id="fantasma"]
+
+[node name="FantasmaRevivido" instance=ExtResource("fantasma")]
+alcance_vista = 2000.0
+alcance_persecucion = 2000.0
+aceleracion = 70.0
+tiempo_de_vida = 10.0
+inmune = true
+velocidad = 80.0

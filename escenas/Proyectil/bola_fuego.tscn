@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://b05pqws65wija"]
+
+[ext_resource type="Script" uid="uid://n6nuijmmitnr" path="res://escenas/Proyectil/bola_fuego.gd" id="1_bola"]
+[ext_resource type="Texture2D" uid="uid://bll7fmua4mhl0" path="res://sprites/bola_fuego.png" id="2_bola"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuelo1"]
+atlas = ExtResource("2_bola")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuelo2"]
+atlas = ExtResource("2_bola")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuelo3"]
+atlas = ExtResource("2_bola")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impacto1"]
+atlas = ExtResource("2_bola")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impacto2"]
+atlas = ExtResource("2_bola")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impacto3"]
+atlas = ExtResource("2_bola")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bola"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impacto1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impacto2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impacto3")
+}],
+"loop": false,
+"name": &"impacto",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuelo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuelo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuelo3")
+}],
+"loop": true,
+"name": &"vuelo",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bola"]
+radius = 3.0
+
+[node name="BolaFuego" type="Area2D"]
+collision_layer = 16
+script = ExtResource("1_bola")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_bola")
+animation = &"vuelo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bola")

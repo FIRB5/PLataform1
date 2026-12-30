@@ -1,0 +1,177 @@
+[gd_scene load_steps=11 format=4 uid="uid://g3bmbkk1mwl2"]
+
+[ext_resource type="PackedScene" uid="uid://d1u37nludd80k" path="res://escenas/Bordes/bordes.tscn" id="1_8r8ft"]
+[ext_resource type="PackedScene" uid="uid://bganb4wny4r6r" path="res://escenas/Persoonaje/personaje.tscn" id="2_llt8r"]
+[ext_resource type="PackedScene" uid="uid://qtmc6wnl3yya" path="res://escenas/ContenedorMonedas/contenedor_monedas.tscn" id="3_ebbl5"]
+[ext_resource type="TileSet" uid="uid://cnpcy0ntrushr" path="res://Tile_sets/mazmorra.tres" id="4_mlexl"]
+[ext_resource type="PackedScene" uid="uid://w7v1a5fhhyfm" path="res://escenas/Trampa/trampa.tscn" id="5_7puts"]
+[ext_resource type="PackedScene" uid="uid://c2kqj3m6m0077" path="res://escenas/Trampa/trampa2.tscn" id="6_2yrpt"]
+[ext_resource type="PackedScene" uid="uid://b8unbx21xi23q" path="res://escenas/Moneda/moneda.tscn" id="7_7puts"]
+[ext_resource type="PackedScene" uid="uid://u1lgyd114w60" path="res://escenas/Trampa/pared.tscn" id="8_2yrpt"]
+[ext_resource type="PackedScene" uid="uid://blrurjv3crmjm" path="res://NPCs/green_Pig/green_pig.tscn" id="9_iqqyv"]
+[ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="10_wtjd4"]
+
+[node name="Nivel_3" type="Node2D"]
+
+[node name="Bordes" parent="." instance=ExtResource("1_8r8ft")]
+
+[node name="Personaje" parent="." instance=ExtResource("2_llt8r")]
+position = Vector2(-182, 119)
+
+[node name="Nivel" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD3/wYAAAAAAAAAAAD3/wcAAAAAAAAAAAD4/wYAAAAAAAAAAAD4/wcAAAAAAAAAAAD7/wcAAAAAAAAAAAABAAMAAAAAAAAAAAACAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAABAP7/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAD0//z/AAAAAAAAAAD1//z/AAAAAAAAAAD2//z/AAAAAAAAAAAAAP3/AAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAD5/wcAAAAAAAEAAAD6/wcAAAACAAEAAAAHAPv/AAAAAAIAAAAIAPv/AAAAAAIAAAAJAPv/AAAAAAIAAAAIAAUAAAABAAEAAAACAAYAAAAAAAIAAAAGAAIAAAADAAAAAAAHAAIAAAADAAAAAAAFAAIAAAADAAAAAAD3/wUAAAAAAAAAAAD3/wQAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wUAAAAAAAAAAAD0/wUAAAACAAAAAAD1/wUAAAACAAAAAAD2/wcAAAABAAEAAAD2/wYAAAABAAEAAAD2/wUAAAABAAEAAAD2/wQAAAAAAAAAAAD0/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wAAAAAAAAAAAAD2/wAAAAACAAAAAAD4/wAAAAAAAAAAAAD3/wAAAAACAAAAAAD0/wEAAAADAAAAAAD1/wEAAAADAAAAAAD4/wEAAAADAAAAAAD4/wIAAAACAAIAAAD4/wMAAAACAAIAAAD5//z/AAADAAEAAAD6//z/AAADAAEAAAD//wAAAAAAAAEAAAD/////AAAAAAEAAAD7//v/AAAAAAAAAAD9//v/AAAAAAAAAAD+//r/AAAAAAAAAAD///r/AAAAAAAAAAABAPv/AAABAAEAAAABAPz/AAABAAEAAAD9//r/AAABAAEAAAD//wMAAAACAAAAAAAAAAMAAAACAAAAAAAAAAQAAAAAAAAAAAD//wQAAAAAAAAAAAD+/wQAAAAAAAAAAAD9/wQAAAACAAAAAAD8/wQAAAACAAAAAAD7/wQAAAACAAAAAAD5/wQAAAAAAAEAAAD5/wUAAAAAAAEAAAD5/wYAAAAAAAEAAAD//wUAAAABAAEAAAD//wYAAAABAAEAAAADAAYAAAAAAAIAAAAEAAYAAAAAAAIAAAAFAAYAAAAAAAAAAAABAAQAAAAAAAAAAAACAAIAAAAAAAIAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAADAAEAAAAAAAIAAAAEAAEAAAAAAAIAAAAGAAQAAAAAAAEAAAAGAAUAAAAAAAEAAAAIAAYAAAABAAEAAAAGAAYAAAAAAAEAAAAMAAcAAAADAAEAAAALAAcAAAABAAEAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAYAAAABAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAJAAEAAAACAAAAAAAKAAEAAAACAAAAAAADAP7/AAACAAAAAAAEAP7/AAACAAAAAAAFAP7/AAACAAAAAAAGAP7/AAACAAAAAAAFAPn/AAAAAAIAAAAEAPn/AAAAAAIAAAADAPv/AAACAAAAAAAEAPv/AAACAAAAAAD8//v/AAAAAAAAAAD3//z/AAAAAAAAAAD4//z/AAADAAEAAAAFAAcAAAABAAEAAAABAAYAAAACAAAAAAAAAAYAAAACAAAAAAA=")
+tile_set = ExtResource("4_mlexl")
+
+[node name="Fondo" type="TileMapLayer" parent="."]
+z_index = -1
+tile_map_data = PackedByteArray("AAD7//7/AAACAAMAAAD7//3/AAACAAMAAAD7//z/AAACAAMAAAD9//7/AAACAAMAAAD9//3/AAACAAMAAAD9//z/AAACAAMAAAD//wEAAAACAAMAAAD//wAAAAACAAMAAAD/////AAACAAMAAAD///7/AAACAAMAAAD///3/AAACAAMAAAAAAAEAAAACAAMAAAAAAAAAAAAAAAMAAAAAAP//AAAAAAMAAAAAAP7/AAABAAMAAAALAAEAAAACAAMAAAALAAAAAAAAAAMAAAALAP7/AAAAAAMAAAAMAP7/AAAAAAMAAAAMAAAAAAABAAMAAAAMAAEAAAACAAMAAAAMAAIAAAACAAMAAAAMAAMAAAACAAMAAAAMAAQAAAACAAMAAAAJAAQAAAACAAMAAAAJAAMAAAACAAMAAAAJAAIAAAACAAMAAAAJAAEAAAACAAMAAAAJAAAAAAACAAMAAAAJAP//AAACAAMAAAAJAP7/AAACAAMAAAAJAP3/AAACAAMAAAAJAPz/AAAAAAMAAAAIAP3/AAACAAMAAAAIAPz/AAAAAAMAAAAHAP3/AAACAAMAAAAHAPz/AAACAAMAAAAHAPv/AAAAAAMAAAAJAPv/AAAAAAMAAAD0/wMAAAABAAMAAAD3/wEAAAABAAMAAAD7/wEAAAABAAMAAAD+//7/AAABAAMAAAD0//3/AAABAAMAAAD1//n/AAABAAMAAAABAPn/AAABAAMAAAAEAPz/AAABAAMAAAACAAIAAAABAAMAAAAHAAYAAAABAAMAAAAMAAYAAAABAAMAAAAKAAIAAAABAAMAAAAKAP7/AAABAAMAAAAKAP//AAABAAMAAAAKAPn/AAABAAMAAAAGAPn/AAABAAMAAAD0/wcAAAAAAAMAAAD1/wYAAAAAAAMAAAD1/wUAAAAAAAMAAAD3/wQAAAAAAAMAAAD6/wQAAAAAAAMAAAD6/wUAAAAAAAMAAAD5/wYAAAAAAAMAAAD6/wcAAAAAAAMAAAD+/wcAAAAAAAMAAAD//wUAAAAAAAMAAAD9/wMAAAAAAAMAAAABAAcAAAAAAAMAAAAEAAcAAAAAAAMAAAAEAAUAAAAAAAMAAAAGAAMAAAAAAAMAAAACAAMAAAAAAAMAAAADAAMAAAAAAAMAAAAEAAMAAAAAAAMAAAAFAAQAAAAAAAMAAAADAP7/AAAAAAMAAAAEAAAAAAAAAAMAAAAEAAEAAAAAAAMAAAADAAIAAAAAAAMAAAAFAPv/AAAAAAMAAAAAAPr/AAAAAAMAAAD+//n/AAAAAAMAAAD7//n/AAAAAAMAAAD5//r/AAAAAAMAAAD3//r/AAAAAAMAAAD3//n/AAAAAAMAAAD1//v/AAAAAAMAAAD4//3/AAAAAAMAAAD3//7/AAACAAMAAAD2////AAAAAAMAAAD1/wAAAAAAAAMAAAD5////AAAAAAMAAAD5/wAAAAAAAAMAAAD4/wIAAAAAAAMAAAD9/wAAAAAAAAMAAAD9////AAAAAAMAAAD8//z/AAAAAAMAAAALAPv/AAAAAAMAAAAKAPz/AAAAAAMAAAAKAP3/AAAAAAMAAAALAPz/AAAAAAMAAAAMAPz/AAAAAAMAAAAMAPv/AAAAAAMAAAALAPn/AAAAAAMAAAAIAPn/AAAAAAMAAAAHAPr/AAAAAAMAAAAKAAYAAAAAAAMAAAALAAcAAAAAAAMAAAAMAAcAAAAAAAMAAAAHAAcAAAAAAAMAAAAGAAUAAAAAAAMAAAAKAAQAAAAAAAMAAAALAAMAAAAAAAMAAAALAAIAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAP//AAAAAAMAAAAHAP7/AAAAAAMAAAAFAP3/AAAAAAMAAAAFAPz/AAAAAAMAAAD///v/AAAAAAMAAAACAPv/AAAAAAMAAAAEAPn/AAAAAAMAAAD4//7/AAACAAMAAAD3//3/AAACAAMAAAD3//z/AAACAAMAAAD3//v/AAACAAMAAAD2//7/AAACAAMAAAD2//z/AAACAAMAAAD2//3/AAACAAMAAAD+/wEAAAAAAAMAAAAMAP3/AAABAAMAAAAMAP//AAAAAAMAAAA=")
+tile_set = ExtResource("4_mlexl")
+
+[node name="Trampa2" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-54, -56)
+
+[node name="Trampa2" parent="Trampa2" instance=ExtResource("5_7puts")]
+position = Vector2(-96, 72)
+
+[node name="Trampa3" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-38, -56)
+
+[node name="Trampa" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-71, -56)
+
+[node name="Trampa12" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(200, 67)
+
+[node name="Trampa4" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-21, -71)
+
+[node name="Trampa5" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-4, -71)
+
+[node name="Trampa6" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-88, 8)
+
+[node name="Trampa7" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-72, 8)
+
+[node name="Trampa8" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-56, 8)
+
+[node name="Trampa10" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-24, 8)
+
+[node name="Trampa9" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(-40, 8)
+
+[node name="Trampa11" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(-87, 72)
+
+[node name="Trampa13" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(200, -24)
+
+[node name="Trampa14" parent="." instance=ExtResource("5_7puts")]
+position = Vector2(183, -31)
+
+[node name="Trampa16" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(200, -72)
+
+[node name="Trampa18" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(104, -72)
+
+[node name="Trampa15" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(168, -72)
+
+[node name="Trampa19" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(88, -72)
+
+[node name="Trampa17" parent="." instance=ExtResource("6_2yrpt")]
+position = Vector2(184, -72)
+
+[node name="ContenedorMonedas" parent="." instance=ExtResource("3_ebbl5")]
+
+[node name="Moneda7" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(200, -95)
+
+[node name="Moneda2" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(-88, 51)
+
+[node name="Moneda4" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(107, 121)
+
+[node name="Moneda3" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(14, 96)
+
+[node name="Moneda" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(-157, -30)
+
+[node name="Moneda6" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(77, 3)
+
+[node name="Moneda5" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(203, 103)
+
+[node name="Moneda8" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
+position = Vector2(-160, -91)
+
+[node name="pared_trampa3" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(-186, -7)
+velocidad = 100.0
+
+[node name="pared_trampa3" parent="pared_trampa3" instance=ExtResource("8_2yrpt")]
+position = Vector2(128, 128)
+velocidad = 20.0
+
+[node name="pared_trampa2" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(54, 9)
+velocidad = 40.0
+
+[node name="pared_trampa" parent="pared_trampa2" instance=ExtResource("8_2yrpt")]
+position = Vector2(0, -17)
+velocidad = 40.0
+
+[node name="pared_trampa5" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(38, -55)
+velocidad = 40.0
+
+[node name="pared_trampa4" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(54, -38)
+velocidad = 40.0
+
+[node name="pared_trampa7" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(-186, -102)
+velocidad = 50.0
+
+[node name="pared_trampa6" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(-185, -71)
+velocidad = 100.0
+
+[node name="pared_trampa" parent="." instance=ExtResource("8_2yrpt")]
+position = Vector2(-186, -24)
+velocidad = 40.0
+
+[node name="pared_trampa" parent="pared_trampa" instance=ExtResource("8_2yrpt")]
+position = Vector2(193, -62)
+velocidad = 20.0
+
+[node name="GreenPig" parent="." instance=ExtResource("9_iqqyv")]
+position = Vector2(-37, -16)
+velocidad = 15.0
+
+[node name="GreenPig2" parent="." instance=ExtResource("9_iqqyv")]
+position = Vector2(181, -97)
+
+[node name="GreenPig3" parent="." instance=ExtResource("9_iqqyv")]
+position = Vector2(102, -47)
+
+[node name="GreenPig4" parent="." instance=ExtResource("9_iqqyv")]
+position = Vector2(103, -1)
+
+[node name="Antorcha" parent="." instance=ExtResource("10_wtjd4")]
+position = Vector2(-132, 47)
+scale = Vector2(0.5, 0.5)
+color = 1
+
+[node name="Antorcha2" parent="." instance=ExtResource("10_wtjd4")]
+position = Vector2(184, 104)
+scale = Vector2(0.5, 0.5)
+diseno = 1

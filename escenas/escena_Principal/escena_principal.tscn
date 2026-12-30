@@ -1,0 +1,46 @@
+[gd_scene load_steps=12 format=3 uid="uid://dtwgv6mmdfuf"]
+
+[ext_resource type="Script" uid="uid://0ggse4mbj1ne" path="res://escenas/escena_Principal/escena_principal.gd" id="1_26ujn"]
+[ext_resource type="PackedScene" uid="uid://mh70x5o4j53j" path="res://Nivel_1/nivel_1.tscn" id="1_s6gwk"]
+[ext_resource type="PackedScene" uid="uid://cg4lmkir7846m" path="res://escenas/escenaFinal/escena_final.tscn" id="2_ay0tj"]
+[ext_resource type="PackedScene" uid="uid://f1oo1q07mokf" path="res://Nivel_2/nivel_2.tscn" id="3_bq31u"]
+[ext_resource type="PackedScene" uid="uid://g3bmbkk1mwl2" path="res://Nivel_3/nivel_3.tscn" id="4_lkqc7"]
+[ext_resource type="PackedScene" uid="uid://bpxajgwxyjrpn" path="res://Nivel_4/nivel_4.tscn" id="5_pvl0h"]
+[ext_resource type="AudioStream" uid="uid://cplptembovkbm" path="res://musica/[Unofficial] [Library of Ruina] Roland Boss Piano Ver. (Cover & artwork by SicaH) - SicaH.mp3" id="5_vldlv"]
+[ext_resource type="PackedScene" uid="uid://dloysv0t62coa" path="res://escenas/Contador_muertes/contador_muertes.tscn" id="6_a57q6"]
+[ext_resource type="PackedScene" uid="uid://d0fawldg0kq7v" path="res://escenas/controlador_partida.tscn" id="6_eriug"]
+[ext_resource type="Script" uid="uid://cs3h7m8mefbc3" path="res://escenas/escena_Principal/controladorpausa.gd" id="8_eriug"]
+[ext_resource type="PackedScene" path="res://escenas/Interfaz_Fuego/interfaz_fuego.tscn" id="interfaz_fuego"]
+
+[node name="Escena_Principal" type="Node2D" node_paths=PackedStringArray("controladorpartida")]
+script = ExtResource("1_26ujn")
+niveles = Array[PackedScene]([ExtResource("1_s6gwk"), ExtResource("3_bq31u"), ExtResource("4_lkqc7"), ExtResource("5_pvl0h"), ExtResource("2_ay0tj")])
+controladorpartida = NodePath("ControladorPartida")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(6, 4)
+zoom = Vector2(2.505, 2.505)
+
+[node name="ControladorPartida" parent="." instance=ExtResource("6_eriug")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_vldlv")
+autoplay = true
+bus = &"Music"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ContadorMuertes" parent="CanvasLayer" instance=ExtResource("6_a57q6")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 1
+
+[node name="InterfazFuego" parent="CanvasLayer" instance=ExtResource("interfaz_fuego")]
+
+[node name="Controladorpausa" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("8_eriug")

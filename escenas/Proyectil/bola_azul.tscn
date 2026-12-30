@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/Proyectil/bola_fuego.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://sprites/bola_azul.png" id="hoja"]
+
+[sub_resource type="AtlasTexture" id="impacto_0"]
+atlas = ExtResource("hoja")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="impacto_1"]
+atlas = ExtResource("hoja")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="impacto_2"]
+atlas = ExtResource("hoja")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="vuelo_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="vuelo_1"]
+atlas = ExtResource("hoja")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="vuelo_2"]
+atlas = ExtResource("hoja")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("impacto_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("impacto_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("impacto_2")
+}],
+"loop": false,
+"name": &"impacto",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("vuelo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("vuelo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("vuelo_2")
+}],
+"loop": true,
+"name": &"vuelo",
+"speed": 12.0
+}]
+
+[node name="BolaAzul" instance=ExtResource("base")]
+dano_minimo = 3
+dano_maximo = 4
+congela = 2.0
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("frames")

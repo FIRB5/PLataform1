@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3 uid="uid://c2kqj3m6m0077"]
+
+[ext_resource type="Script" uid="uid://ts0h6mxrci31" path="res://escenas/Trampa/trampa.gd" id="1_s37ij"]
+[ext_resource type="Shader" uid="uid://bbxi2e4hdc2y5" path="res://shaders/shader_trampa.tres" id="2_u4ycy"]
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="3_e56me"]
+[ext_resource type="AudioStream" path="res://sonidos/bloque_golpe.wav" id="sonido"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_277fl"]
+shader = ExtResource("2_u4ycy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b32ik"]
+atlas = ExtResource("3_e56me")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="Gradient" id="Gradient_polvo"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.51, 0.4, 0.95, 1, 0.39, 0.3, 0.75, 0.9, 0.26, 0.2, 0.52, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u10e1"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_277fl"]
+size = Vector2(14, 2)
+
+[sub_resource type="AudioStreamRandomizer" id="Sonido_variado"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("sonido")
+
+[node name="BlockFall" type="RigidBody2D" node_paths=PackedStringArray("raycast")]
+collision_mask = 5
+freeze = true
+script = ExtResource("1_s37ij")
+raycast = NodePath("CollisionShape2D/RayCast2D")
+vibracion = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_277fl")
+texture = SubResource("AtlasTexture_b32ik")
+
+[node name="Polvo" type="CPUParticles2D" parent="."]
+position = Vector2(0, -8)
+emitting = false
+amount = 36
+lifetime = 0.6
+explosiveness = 0.25
+emission_shape = 3
+emission_rect_extents = Vector2(8, 1)
+direction = Vector2(0, -1)
+spread = 55.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 10.0
+initial_velocity_max = 45.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_polvo")
+
+[node name="PolvoLigero" type="CPUParticles2D" parent="."]
+position = Vector2(0, -8)
+amount = 2
+lifetime = 1.2
+randomness = 1.0
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(7, 0.5)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+color_ramp = SubResource("Gradient_polvo")
+
+[node name="SonidoGolpe" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("Sonido_variado")
+bus = &"SFX"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_u10e1")
+
+[node name="RayCast2D" type="RayCast2D" parent="CollisionShape2D"]
+target_position = Vector2(7, -9)
+collision_mask = 4
+
+[node name="RayCast2D2" type="RayCast2D" parent="CollisionShape2D"]
+target_position = Vector2(-6, -9)
+collision_mask = 4
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_277fl")

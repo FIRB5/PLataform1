@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0fawldg0kq7v"]
+
+[ext_resource type="Script" uid="uid://dtlmm1lnynl0w" path="res://escenas/controlador_partida.gd" id="1_ov1k7"]
+[ext_resource type="Resource" uid="uid://dxjdqav72gjhm" path="res://resources/partida.tres" id="2_fleqn"]
+
+[node name="ControladorPartida" type="Node"]
+script = ExtResource("1_ov1k7")
+partida = ExtResource("2_fleqn")
+metadata/_edit_vertical_guides_ = [-539.0, -527.0]

@@ -1,0 +1,424 @@
+[gd_scene load_steps=57 format=3]
+
+[ext_resource type="Script" path="res://NPCs/ghost_Pig/ghost_pig.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Idle (34x28).png" id="hoja_0"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Run (34x28).png" id="hoja_1"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Jump (34x28).png" id="hoja_2"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Fall (34x28).png" id="hoja_3"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Ground (34x28).png" id="hoja_4"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Attack (34x28).png" id="hoja_5"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Hit (34x28).png" id="hoja_6"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Dead (34x28).png" id="hoja_7"]
+[ext_resource type="Texture2D" path="res://sprites/ghost_Pig/Aviso (34x28).png" id="hoja_aviso"]
+[ext_resource type="Script" path="res://NPCs/Voladores/zona_bolas.gd" id="zona_bolas"]
+[ext_resource type="AudioStream" path="res://sonidos/fantasma_tajo.wav" id="audio_SonidoTajo"]
+[ext_resource type="AudioStream" path="res://sonidos/fantasma_gemido.wav" id="audio_SonidoGemido"]
+
+[sub_resource type="AtlasTexture" id="cuadro_5_0"]
+atlas = ExtResource("hoja_5")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_1"]
+atlas = ExtResource("hoja_5")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_2"]
+atlas = ExtResource("hoja_5")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_3"]
+atlas = ExtResource("hoja_5")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_5_4"]
+atlas = ExtResource("hoja_5")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_0"]
+atlas = ExtResource("hoja_7")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_1"]
+atlas = ExtResource("hoja_7")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_2"]
+atlas = ExtResource("hoja_7")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_3"]
+atlas = ExtResource("hoja_7")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_4"]
+atlas = ExtResource("hoja_7")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_7_5"]
+atlas = ExtResource("hoja_7")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_3_0"]
+atlas = ExtResource("hoja_3")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_4_0"]
+atlas = ExtResource("hoja_4")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_0"]
+atlas = ExtResource("hoja_6")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_6_1"]
+atlas = ExtResource("hoja_6")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_0"]
+atlas = ExtResource("hoja_0")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_1"]
+atlas = ExtResource("hoja_0")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_2"]
+atlas = ExtResource("hoja_0")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_3"]
+atlas = ExtResource("hoja_0")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_4"]
+atlas = ExtResource("hoja_0")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_5"]
+atlas = ExtResource("hoja_0")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_6"]
+atlas = ExtResource("hoja_0")
+region = Rect2(204, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_7"]
+atlas = ExtResource("hoja_0")
+region = Rect2(238, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_8"]
+atlas = ExtResource("hoja_0")
+region = Rect2(272, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_9"]
+atlas = ExtResource("hoja_0")
+region = Rect2(306, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_0_10"]
+atlas = ExtResource("hoja_0")
+region = Rect2(340, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_2_0"]
+atlas = ExtResource("hoja_2")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_0"]
+atlas = ExtResource("hoja_1")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_1"]
+atlas = ExtResource("hoja_1")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_2"]
+atlas = ExtResource("hoja_1")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_3"]
+atlas = ExtResource("hoja_1")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_4"]
+atlas = ExtResource("hoja_1")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="cuadro_1_5"]
+atlas = ExtResource("hoja_1")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_0"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_1"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_2"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_3"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_4"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="SpriteFrames" id="cuadros"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_5_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_5_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_5_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_5_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_5_4")
+}],
+"loop": false,
+"name": &"pig_Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aviso_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("aviso_4")
+}],
+"loop": true,
+"name": &"pig_Aviso",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_7_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_7_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_7_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_7_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_7_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_7_5")
+}],
+"loop": false,
+"name": &"pig_Dead",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_3_0")
+}],
+"loop": true,
+"name": &"pig_Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_4_0")
+}],
+"loop": true,
+"name": &"pig_Ground",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_6_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_6_1")
+}],
+"loop": false,
+"name": &"pig_Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_0_10")
+}],
+"loop": true,
+"name": &"pig_Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_2_0")
+}],
+"loop": true,
+"name": &"pig_Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1_5")
+}],
+"loop": true,
+"name": &"pig_Run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="forma_cuerpo"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="forma_golpe"]
+size = Vector2(12, 24)
+
+[sub_resource type="AudioStreamRandomizer" id="variado_SonidoTajo"]
+random_pitch = 1.06
+streams_count = 1
+stream_0/stream = ExtResource("audio_SonidoTajo")
+
+[sub_resource type="AudioStreamRandomizer" id="variado_SonidoGemido"]
+random_pitch = 1.06
+streams_count = 1
+stream_0/stream = ExtResource("audio_SonidoGemido")
+
+[node name="GhostPig" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("script")
+velocidad = 35.0
+tiempo_giro = 0.3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("cuadros")
+animation = &"pig_Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 5)
+shape = SubResource("forma_cuerpo")
+
+[node name="SonidoTajo" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("variado_SonidoTajo")
+volume_db = -3
+bus = &"SFX"
+
+[node name="SonidoGemido" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("variado_SonidoGemido")
+volume_db = 0
+pitch_scale = 1
+bus = &"SFX"
+
+[node name="Rayo" type="Node2D" parent="."]
+
+[node name="Rayo1" type="RayCast2D" parent="Rayo"]
+enabled = false
+position = Vector2(0, 0)
+target_position = Vector2(60, 0)
+collision_mask = 5
+
+[node name="Rayo2" type="RayCast2D" parent="Rayo"]
+enabled = false
+position = Vector2(0, 0)
+target_position = Vector2(-60, 0)
+collision_mask = 5
+
+[node name="SueloDerecha" type="RayCast2D" parent="Rayo"]
+enabled = false
+position = Vector2(12, 8)
+target_position = Vector2(0, 9)
+
+[node name="SueloIzquierda" type="RayCast2D" parent="Rayo"]
+enabled = false
+position = Vector2(-6, 8)
+target_position = Vector2(0, 9)
+
+[node name="ZonaGolpe" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaGolpe"]
+position = Vector2(-11, 1)
+shape = SubResource("forma_golpe")
+disabled = true
+
+[node name="ZonaAplaste" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAplaste"]
+position = Vector2(3, 5)
+shape = SubResource("forma_cuerpo")
+
+[node name="ZonaBolas" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("zona_bolas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaBolas"]
+position = Vector2(3, 5)
+shape = SubResource("forma_cuerpo")

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Fuego_Mago/fuego_mago.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/baston_rojo (11x13).png" id="llama"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/humo_baston (11x13).png" id="humo"]
+
+[sub_resource type="AtlasTexture" id="humo_0"]
+atlas = ExtResource("humo")
+region = Rect2(0, 0, 11, 13)
+
+[sub_resource type="AtlasTexture" id="humo_1"]
+atlas = ExtResource("humo")
+region = Rect2(11, 0, 11, 13)
+
+[sub_resource type="AtlasTexture" id="humo_2"]
+atlas = ExtResource("humo")
+region = Rect2(22, 0, 11, 13)
+
+[sub_resource type="AtlasTexture" id="humo_3"]
+atlas = ExtResource("humo")
+region = Rect2(33, 0, 11, 13)
+
+[sub_resource type="AtlasTexture" id="humo_4"]
+atlas = ExtResource("humo")
+region = Rect2(44, 0, 11, 13)
+
+[sub_resource type="AtlasTexture" id="humo_5"]
+atlas = ExtResource("humo")
+region = Rect2(55, 0, 11, 13)
+
+[sub_resource type="SpriteFrames" id="frames_humo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("humo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("humo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("humo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("humo_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("humo_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("humo_5")
+}],
+"loop": false,
+"name": &"humo",
+"speed": 12.0
+}]
+
+[node name="Fuego" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Llama" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = ExtResource("llama")
+hframes = 6
+vframes = 4
+
+[node name="Humo" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+sprite_frames = SubResource("frames_humo")
+animation = &"humo"

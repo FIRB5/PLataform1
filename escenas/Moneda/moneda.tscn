@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3 uid="uid://b8unbx21xi23q"]
+
+[ext_resource type="Script" uid="uid://brv24b146t4db" path="res://escenas/Moneda/moneda.gd" id="1_gcx2j"]
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="1_na7s6"]
+[ext_resource type="AudioStream" uid="uid://c31k8lrprp1m7" path="res://sonidos/sonido_moneda.wav" id="3_gcx2j"]
+[ext_resource type="Script" uid="uid://bc444tvsdkb0e" path="res://escenas/Moneda/reproductor.gd" id="4_fg1v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg1v4"]
+atlas = ExtResource("1_na7s6")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d8pwf"]
+radius = 7.0
+
+[sub_resource type="Animation" id="Animation_na7s6"]
+resource_name = "rotar"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.49935114, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gcx2j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fg1v4"]
+_data = {
+&"RESET": SubResource("Animation_gcx2j"),
+&"rotar": SubResource("Animation_na7s6")
+}
+
+[node name="Moneda" type="Node2D" node_paths=PackedStringArray("area_2d", "reproductor")]
+script = ExtResource("1_gcx2j")
+area_2d = NodePath("Area2D")
+reproductor = NodePath("Reproductor")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_fg1v4")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_d8pwf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fg1v4")
+}
+autoplay = "rotar"
+
+[node name="Reproductor" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_gcx2j")
+bus = &"SFX"
+script = ExtResource("4_fg1v4")

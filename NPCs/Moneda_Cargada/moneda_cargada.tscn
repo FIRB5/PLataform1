@@ -1,0 +1,343 @@
+[gd_scene load_steps=50 format=3]
+
+[ext_resource type="Script" path="res://NPCs/Moneda_Cargada/moneda_cargada.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Attack (34x28).png" id="t_attack"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Attack_Up (34x44).png" id="t_attack_up"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Fall (34x28).png" id="t_fall"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Ground (34x28).png" id="t_ground"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Hit (34x28).png" id="t_hit"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Idle (34x28).png" id="t_idle"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Jump (34x28).png" id="t_jump"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Run (34x28).png" id="t_run"]
+[ext_resource type="Texture2D" path="res://sprites/Moneda_Cargada/Brillo (15x15).png" id="t_brillo"]
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("t_attack")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("t_attack")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("t_attack")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("t_attack")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("t_attack")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="attack_up_0"]
+atlas = ExtResource("t_attack_up")
+region = Rect2(0, 0, 34, 44)
+
+[sub_resource type="AtlasTexture" id="attack_up_1"]
+atlas = ExtResource("t_attack_up")
+region = Rect2(34, 0, 34, 44)
+
+[sub_resource type="AtlasTexture" id="attack_up_2"]
+atlas = ExtResource("t_attack_up")
+region = Rect2(68, 0, 34, 44)
+
+[sub_resource type="AtlasTexture" id="attack_up_3"]
+atlas = ExtResource("t_attack_up")
+region = Rect2(102, 0, 34, 44)
+
+[sub_resource type="AtlasTexture" id="attack_up_4"]
+atlas = ExtResource("t_attack_up")
+region = Rect2(136, 0, 34, 44)
+
+[sub_resource type="AtlasTexture" id="hit_1"]
+atlas = ExtResource("t_hit")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="fall_0"]
+atlas = ExtResource("t_fall")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="ground_0"]
+atlas = ExtResource("t_ground")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="hit_0"]
+atlas = ExtResource("t_hit")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("t_idle")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("t_idle")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("t_idle")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("t_idle")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("t_idle")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("t_idle")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("t_idle")
+region = Rect2(204, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_7"]
+atlas = ExtResource("t_idle")
+region = Rect2(238, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_8"]
+atlas = ExtResource("t_idle")
+region = Rect2(272, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_9"]
+atlas = ExtResource("t_idle")
+region = Rect2(306, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="idle_10"]
+atlas = ExtResource("t_idle")
+region = Rect2(340, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="jump_0"]
+atlas = ExtResource("t_jump")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_0"]
+atlas = ExtResource("t_run")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_1"]
+atlas = ExtResource("t_run")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_2"]
+atlas = ExtResource("t_run")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_3"]
+atlas = ExtResource("t_run")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_4"]
+atlas = ExtResource("t_run")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="run_5"]
+atlas = ExtResource("t_run")
+region = Rect2(170, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="brillo_0"]
+atlas = ExtResource("t_brillo")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="brillo_1"]
+atlas = ExtResource("t_brillo")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="brillo_2"]
+atlas = ExtResource("t_brillo")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="brillo_3"]
+atlas = ExtResource("t_brillo")
+region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="brillo_4"]
+atlas = ExtResource("t_brillo")
+region = Rect2(60, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="frames_moneda"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_4")
+}],
+"loop": false,
+"name": &"pig_Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_up_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_up_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_up_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_up_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_up_4")
+}],
+"loop": false,
+"name": &"pig_Attack_Up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hit_1")
+}],
+"loop": false,
+"name": &"pig_Block",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fall_0")
+}],
+"loop": false,
+"name": &"pig_Fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ground_0")
+}],
+"loop": false,
+"name": &"pig_Ground",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hit_1")
+}],
+"loop": false,
+"name": &"pig_Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_10")
+}],
+"loop": false,
+"name": &"pig_Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("jump_0")
+}],
+"loop": false,
+"name": &"pig_Jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_5")
+}],
+"loop": false,
+"name": &"pig_Run",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="frames_brillo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("brillo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("brillo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("brillo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("brillo_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("brillo_4")
+}],
+"loop": false,
+"name": &"brillo",
+"speed": 10.0
+}]
+
+[node name="MonedaCargada" type="AnimatedSprite2D"]
+use_parent_material = true
+texture_filter = 1
+sprite_frames = SubResource("frames_moneda")
+animation = &"pig_Idle"
+script = ExtResource("script")
+
+[node name="Brillo" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+sprite_frames = SubResource("frames_brillo")
+animation = &"brillo"

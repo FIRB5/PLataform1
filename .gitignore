@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Temporales que deja Godot al guardar
+*.tmp
+
+# Cancion de otro autor: no se sube a un repositorio publico
+musica/*.mp3

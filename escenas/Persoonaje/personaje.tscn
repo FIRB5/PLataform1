@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3 uid="uid://bganb4wny4r6r"]
+
+[ext_resource type="SpriteFrames" uid="uid://4rcxkd4c22tg" path="res://escenas/Persoonaje/Sprite_frames_personsaje.tres" id="1_un2ib"]
+[ext_resource type="Script" uid="uid://ca3ggdtny541f" path="res://escenas/Persoonaje/personaje.gd" id="1_xwjv3"]
+[ext_resource type="Material" uid="uid://twxdxpy0ag8y" path="res://escenas/Persoonaje/Material_personaje_rojo.tres" id="2_2qi61"]
+[ext_resource type="PackedScene" path="res://escenas/Fuego_Mago/fuego_mago.tscn" id="fuego"]
+[ext_resource type="AudioStream" path="res://sonidos/bola_fuego.wav" id="sonido"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwjv3"]
+size = Vector2(12, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qi61"]
+size = Vector2(12, 15)
+
+[sub_resource type="AudioStreamRandomizer" id="Sonido_variado"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("sonido")
+
+[node name="Personaje" type="CharacterBody2D" node_paths=PackedStringArray("animacion", "area_2d")]
+collision_layer = 4
+collision_mask = 65
+platform_on_leave = 1
+script = ExtResource("1_xwjv3")
+animacion = NodePath("Animacion")
+area_2d = NodePath("Area2D")
+material_personaje_rojo = ExtResource("2_2qi61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_xwjv3")
+
+[node name="Animacion" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("1_un2ib")
+animation = &"run"
+
+[node name="Fuego" parent="." instance=ExtResource("fuego")]
+
+[node name="SonidoBola" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("Sonido_variado")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="BarraReinicio" type="ColorRect" parent="."]
+visible = false
+z_index = 10
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.07, 0.05, 0.12, 1)
+
+[node name="Relleno" type="ColorRect" parent="BarraReinicio"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.93, 0.27, 0.2, 1)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_2qi61")

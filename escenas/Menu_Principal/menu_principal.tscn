@@ -1,0 +1,143 @@
+[gd_scene load_steps=9 format=3 uid="uid://cqirgumis44tu"]
+
+[ext_resource type="Theme" uid="uid://e5n8rghqg0n4" path="res://temas/menu_principal.tres" id="1_26glo"]
+[ext_resource type="PackedScene" uid="uid://d0fawldg0kq7v" path="res://escenas/controlador_partida.tscn" id="1_nngpg"]
+[ext_resource type="Script" uid="uid://c1vx286uaacuq" path="res://escenas/Menu_Principal/boton_jugar.gd" id="2_hrd1x"]
+[ext_resource type="PackedScene" uid="uid://dtwgv6mmdfuf" path="res://escenas/escena_Principal/escena_principal.tscn" id="3_t3p4p"]
+[ext_resource type="Script" uid="uid://caojgvfahybgi" path="res://escenas/Menu_Principal/boton_salir.gd" id="3_ubr5i"]
+[ext_resource type="Script" uid="uid://dk4csg6a6o3g4" path="res://escenas/Menu_Principal/botoncargar.gd" id="5_skn2h"]
+[ext_resource type="Script" uid="uid://bg4bawad3d2vm" path="res://escenas/Menu_Principal/selector_niveles.gd" id="7_niveles"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_26glo"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 0.24700011
+radial_velocity_min = 76.90997
+radial_velocity_max = 999.99994
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
+scale_min = 0.0
+scale_max = 7.69
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControladorPartida" parent="." instance=ExtResource("1_nngpg")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Jugar" type="Button" parent="VBoxContainer"]
+light_mask = 2
+visibility_layer = 2
+layout_mode = 2
+theme = ExtResource("1_26glo")
+text = "Jugar"
+script = ExtResource("2_hrd1x")
+escena_principal = ExtResource("3_t3p4p")
+
+[node name="Cargar" type="Button" parent="VBoxContainer" node_paths=PackedStringArray("controladorpartida", "boton_jugar")]
+layout_mode = 2
+theme = ExtResource("1_26glo")
+text = "Cargar"
+script = ExtResource("5_skn2h")
+controladorpartida = NodePath("../../ControladorPartida")
+boton_jugar = NodePath("../Jugar")
+
+[node name="Niveles" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_26glo")
+text = "Niveles"
+
+[node name="Salir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_26glo")
+text = "Salir"
+script = ExtResource("3_ubr5i")
+
+[node name="SelectorNiveles" type="VBoxContainer" parent="." node_paths=PackedStringArray("menu", "boton_niveles", "boton_jugar", "controladorpartida")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+script = ExtResource("7_niveles")
+menu = NodePath("../VBoxContainer")
+boton_niveles = NodePath("../VBoxContainer/Niveles")
+boton_jugar = NodePath("../VBoxContainer/Jugar")
+controladorpartida = NodePath("../ControladorPartida")
+
+[node name="Titulo" type="Label" parent="SelectorNiveles"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Elige un nivel"
+horizontal_alignment = 1
+
+[node name="Cuadricula" type="GridContainer" parent="SelectorNiveles"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Volver" type="Button" parent="SelectorNiveles"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_26glo")
+text = "Volver"
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Control"]
+position = Vector2(27, 24)
+rotation = 2.5246115
+emitting = false
+amount = 100
+lifetime = 10.0
+preprocess = 2.2
+speed_scale = 11.54
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_26glo")

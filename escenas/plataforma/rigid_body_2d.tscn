@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccc7oyrldeiul"]
+
+[ext_resource type="Texture2D" uid="uid://47o35pl1b7ou" path="res://sprites/tileset_mazmorra.png" id="1_8jtqp"]
+[ext_resource type="Script" uid="uid://dcdlhua7iw4pe" path="res://escenas/plataforma/rigid_body_2d.gd" id="1_dxm2v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jtqp"]
+atlas = ExtResource("1_8jtqp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxm2v"]
+size = Vector2(16, 7)
+
+[node name="Platafor_Up_Down" type="RigidBody2D"]
+collision_layer = 33
+script = ExtResource("1_dxm2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_8jtqp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_dxm2v")
+one_way_collision = true
+
+[node name="RayCast2D" type="RayCast2D" parent="."]

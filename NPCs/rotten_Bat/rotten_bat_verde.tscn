@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://NPCs/rotten_Bat/rotten_bat.tscn" id="podrido"]
+[ext_resource type="SpriteFrames" path="res://NPCs/rotten_Bat/cuadros_verde.tres" id="cuadros"]
+
+[node name="RottenBatVerde" instance=ExtResource("podrido")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("cuadros")

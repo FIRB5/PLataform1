@@ -1,0 +1,52 @@
+[gd_scene load_steps=11 format=4 uid="uid://g3l57u7ow3io"]
+
+[ext_resource type="PackedScene" uid="uid://d1u37nludd80k" path="res://escenas/Bordes/bordes.tscn" id="1_dgnvb"]
+[ext_resource type="PackedScene" path="res://NPCs/skeleton_Pig/skeleton_pig.tscn" id="2_bonke"]
+[ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="3_krp3p"]
+[ext_resource type="PackedScene" uid="uid://qtmc6wnl3yya" path="res://escenas/ContenedorMonedas/contenedor_monedas.tscn" id="4_kj2mv"]
+[ext_resource type="PackedScene" uid="uid://bganb4wny4r6r" path="res://escenas/Persoonaje/personaje.tscn" id="5_8mh5u"]
+[ext_resource type="PackedScene" path="res://NPCs/vampire_Bat/vampire_bat.tscn" id="6_krp3p"]
+[ext_resource type="PackedScene" uid="uid://p4w0jyyls2mi" path="res://NPCs/wild_Boar/wild_boar.tscn" id="7_knfa0"]
+[ext_resource type="PackedScene" path="res://NPCs/fire_Boar/fire_boar.tscn" id="8_5ceke"]
+[ext_resource type="PackedScene" path="res://NPCs/brown_Pig/brown_pig.tscn" id="9_65ew8"]
+[ext_resource type="PackedScene" path="res://NPCs/mini_Bat/mini_bat.tscn" id="10_5ceke"]
+
+[node name="Nivel_5" type="Node2D"]
+
+[node name="Bordes" parent="." instance=ExtResource("1_dgnvb")]
+tile_map_data = PackedByteArray("AAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAADz/wAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAPj/AAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAAAAAAAAADz/wMAAAAAAAAAAADz/wQAAAAAAAAAAADz/wUAAAAAAAAAAADz/wYAAAAAAAAAAADz/wcAAAAAAAAAAADz/wgAAAAAAAAAAAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD4/wgAAAAAAAAAAAD5/wgAAAAAAAAAAAD6/wgAAAAAAAAAAAD7/wgAAAAAAAAAAAD8/wgAAAAAAAAAAAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAABAPj/AAAAAAAAAAACAPj/AAAAAAAAAAADAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAHAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAAJAPj/AAAAAAAAAAAKAPj/AAAAAAAAAAALAPj/AAAAAAAAAAAMAPj/AAAAAAAAAAANAPj/AAAAAAAAAAANAPn/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAANAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAADz////AAAAAAAAAADz//7/AAAAAAAAAADz//3/AAAAAAAAAADz//z/AAAAAAAAAADz//v/AAAAAAAAAADz//r/AAAAAAAAAADz//n/AAAAAAAAAADz//j/AAAAAAAAAAD0//j/AAAAAAAAAAD1//j/AAAAAAAAAAD2//j/AAAAAAAAAAD3//j/AAAAAAAAAAD4//j/AAAAAAAAAAD5//j/AAAAAAAAAAD6//j/AAAAAAAAAAD7//j/AAAAAAAAAAD8//j/AAAAAAAAAAD9//j/AAAAAAAAAAD+//j/AAAAAAAAAAD///j/AAAAAAAAAAD0/wQAAAAAAAAAAAD1/wQAAAAAAAAAAAD2/wQAAAAAAAAAAAD3/wQAAAAAAAAAAAD4/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD9/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAKAPv/AAAAAAAAAAALAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAFAPz/AAAAAAAAAAADAPz/AAAAAAAAAAACAPz/AAAAAAAAAAD4//3/AAAAAAAAAAD5//3/AAAAAAAAAAD6//3/AAAAAAAAAAD7//3/AAAAAAAAAAD0//v/AAAAAAAAAAD1//v/AAAAAAAAAAD2//v/AAAAAAAAAAA=")
+
+[node name="SkeletonPig" parent="." instance=ExtResource("2_bonke")]
+position = Vector2(-16, 112)
+empieza_tirado = true
+
+[node name="Antorcha" parent="." instance=ExtResource("3_krp3p")]
+position = Vector2(-152, 128)
+scale = Vector2(0.5, 0.5)
+
+[node name="ContenedorMonedas" parent="." instance=ExtResource("4_kj2mv")]
+
+[node name="Personaje" parent="." instance=ExtResource("5_8mh5u")]
+position = Vector2(-176, 120)
+
+[node name="VampireBat" parent="." instance=ExtResource("6_krp3p")]
+position = Vector2(64, 24)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(8, 8)
+zoom = Vector2(2.5, 2.5)
+
+[node name="WildBoar" parent="." instance=ExtResource("7_knfa0")]
+position = Vector2(120, -24)
+
+[node name="FireBoar" parent="." instance=ExtResource("8_5ceke")]
+position = Vector2(192, 112)
+
+[node name="BrownPig" parent="." instance=ExtResource("9_65ew8")]
+position = Vector2(184, -96)
+
+[node name="VampireBat2" parent="." instance=ExtResource("6_krp3p")]
+position = Vector2(64, -104)
+
+[node name="MiniBat" parent="." instance=ExtResource("10_5ceke")]
+position = Vector2(192, -48)
