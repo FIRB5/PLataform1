@@ -91,8 +91,8 @@ func _saltar(altura: float) -> void:
 	animacion.play("pig_Jump")
 
 func _buscar_jugador() -> Node2D:
-	for jugador in get_tree().get_nodes_in_group("personajes"):
-		if not jugador._muerto and _ve_a(jugador):
+	for jugador in _victimas():
+		if _ve_a(jugador):
 			return jugador
 	return null
 

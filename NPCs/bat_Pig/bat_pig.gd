@@ -284,7 +284,8 @@ func _subir() -> void:
 func _golpeado() -> void:
 	super()
 	if _estado == Estado.CAMINAR and _fase in [Fase.DORMIDO, Fase.DESPERTAR]:
-		_jugador = get_tree().get_first_node_in_group("personajes")
+		var cerca := _victimas()
+		_jugador = cerca[0] if cerca else get_tree().get_first_node_in_group("personajes")
 		_despertar()
 		animacion.frame = CUADRO_SE_SUELTA
 

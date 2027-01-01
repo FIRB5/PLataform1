@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dyv35hl3kxk7w"
+path="res://.godot/imported/letra_pixel.fnt-2fcf42a211df0b0c1b0b02c4cde81e4b.fontdata"
+
+[deps]
+
+source_file="res://temas/letra_pixel.fnt"
+dest_files=["res://.godot/imported/letra_pixel.fnt-2fcf42a211df0b0c1b0b02c4cde81e4b.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

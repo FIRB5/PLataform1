@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/articulo.gd" id="articulo"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Escudo (18x18).png" id="icono"]
+
+[resource]
+script = ExtResource("articulo")
+clave = &"escudo"
+nombre = "ESCUDO"
+clase = "DEFENSA"
+precio = 4
+para_siempre = false
+detalle = "AGUANTA UN GOLPE Y SE ROMPE.
+SOLO PUEDES LLEVAR UNO A LA VEZ."
+gracias = "EL ESCUDO AGUANTA UN GOLPE"
+icono = ExtResource("icono")

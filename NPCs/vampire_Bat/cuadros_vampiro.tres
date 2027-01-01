@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cogkxxqq560cu" path="res://sprites/vampire_Bat/vampiro/Mordida (34x28).png" id="hoja_4"]
 [ext_resource type="Texture2D" uid="uid://bejg7og7mm447" path="res://sprites/vampire_Bat/vampiro/Hit (34x28).png" id="hoja_5"]
 [ext_resource type="Texture2D" uid="uid://dd5g0nclrpopw" path="res://sprites/vampire_Bat/vampiro/Dead (34x28).png" id="hoja_6"]
-[ext_resource type="Texture2D" path="res://sprites/vampire_Bat/vampiro/Aviso (34x28).png" id="hoja_aviso"]
+[ext_resource type="Texture2D" uid="uid://d2jmlfmg6boxc" path="res://sprites/vampire_Bat/vampiro/Aviso (34x28).png" id="hoja_aviso"]
 
 [sub_resource type="AtlasTexture" id="cuadro_4_0"]
 atlas = ExtResource("hoja_4")
@@ -27,6 +27,26 @@ region = Rect2(102, 0, 34, 28)
 
 [sub_resource type="AtlasTexture" id="cuadro_4_4"]
 atlas = ExtResource("hoja_4")
+region = Rect2(136, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_0"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(0, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_1"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(34, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_2"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(68, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_3"]
+atlas = ExtResource("hoja_aviso")
+region = Rect2(102, 0, 34, 28)
+
+[sub_resource type="AtlasTexture" id="aviso_4"]
+atlas = ExtResource("hoja_aviso")
 region = Rect2(136, 0, 34, 28)
 
 [sub_resource type="AtlasTexture" id="cuadro_6_1"]
@@ -152,26 +172,6 @@ region = Rect2(68, 0, 34, 28)
 [sub_resource type="AtlasTexture" id="cuadro_3_3"]
 atlas = ExtResource("hoja_3")
 region = Rect2(102, 0, 34, 28)
-
-[sub_resource type="AtlasTexture" id="aviso_0"]
-atlas = ExtResource("hoja_aviso")
-region = Rect2(0, 0, 34, 28)
-
-[sub_resource type="AtlasTexture" id="aviso_1"]
-atlas = ExtResource("hoja_aviso")
-region = Rect2(34, 0, 34, 28)
-
-[sub_resource type="AtlasTexture" id="aviso_2"]
-atlas = ExtResource("hoja_aviso")
-region = Rect2(68, 0, 34, 28)
-
-[sub_resource type="AtlasTexture" id="aviso_3"]
-atlas = ExtResource("hoja_aviso")
-region = Rect2(102, 0, 34, 28)
-
-[sub_resource type="AtlasTexture" id="aviso_4"]
-atlas = ExtResource("hoja_aviso")
-region = Rect2(136, 0, 34, 28)
 
 [resource]
 animations = [{

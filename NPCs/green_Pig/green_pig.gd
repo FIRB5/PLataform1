@@ -20,6 +20,9 @@ const CUADROS_GOLPE = [2, 3]
 
 const MARGEN_LOMO = 3.0 # Pixeles entre los pies del mago y un lomo para contar como parado encima
 const BLOQUE_TRAMPA = preload("res://escenas/Trampa/trampa.gd")
+const PARED_TRAMPA = preload("res://escenas/Trampa/pared.gd")
+const DANO_PINCHOS = 1
+const TIEMPO_PINCHOS = 0.5 # Segundos entre un dano y el siguiente mientras los siga tocando
 const MONEDA = preload("res://escenas/Moneda/moneda.tscn")
 const MONEDA_CARGADA = preload("res://NPCs/Moneda_Cargada/moneda_cargada.tscn")
 const TUMBA = preload("res://NPCs/Tumba/tumba.gd")
@@ -37,6 +40,8 @@ var _tiempo_ignorar: float = 0.0
 
 # Lo que estaba haciendo al quedar aturdido, para retomarlo despues
 var _estado_previo: Estado = Estado.CAMINAR
+
+var _tiempo_pinchos: float = 0.0
 
 var _tiempo_congelado: float = 0.0
 var _se_animaba: bool = false # Si su animacion seguia corriendo cuando se congelo
@@ -58,12 +63,14 @@ var _tiene_origen: bool = false
 @onready var rayos_vista: Array[RayCast2D] = [$Rayo/Rayo1, $Rayo/Rayo2]
 @onready var suelo_derecha: RayCast2D = $Rayo/SueloDerecha
 @onready var suelo_izquierda: RayCast2D = $Rayo/SueloIzquierda
+@onready var zona_aplaste: Area2D = $ZonaAplaste
 
 func _ready() -> void:
+	add_to_group("enemigos") # Las brujas que acompanan al mago los buscan aqui
 	# Los rayos cuelgan de "Rayo", asi que hay que pedirles que ignoren al propio cerdo
 	for rayo: RayCast2D in $Rayo.get_children():
 		rayo.add_exception(self)
-	$ZonaAplaste.body_entered.connect(_on_zona_aplaste_body_entered)
+	zona_aplaste.body_entered.connect(_on_zona_aplaste_body_entered)
 	_mirar(_direccion)
 	_animar("pig_Run")
 	_contenedor = _buscar_contenedor()
@@ -77,6 +84,7 @@ func _physics_process(delta: float) -> void:
 		_tiene_origen = true
 		_origen = _pies()
 
+	_sufrir_pinchos(delta)
 	if _esta_congelado():
 		_seguir_congelado(delta)
 		return
@@ -207,6 +215,38 @@ func _aturdir(nombre: StringName) -> void:
 	_estado = Estado.GOLPEADO
 	_animar(nombre)
 
+# --- Pinchos ---
+
+# Solo le quitan vida: no lo aturden ni le cortan lo que este haciendo
+func _sufrir_pinchos(delta: float) -> void:
+	_tiempo_pinchos = maxf(_tiempo_pinchos - delta, 0.0)
+	# Al restar cuadros no siempre llega exacto a cero
+	if not is_zero_approx(_tiempo_pinchos) or _estado == Estado.MUERTO or not _toca_pinchos():
+		return
+
+	_tiempo_pinchos = TIEMPO_PINCHOS
+	if vida > DANO_PINCHOS:
+		vida -= DANO_PINCHOS
+		animacion.self_modulate = Color(4, 4, 4)
+		create_tween().tween_property(animacion, "self_modulate", Color.WHITE, 0.15)
+	else:
+		recibir_golpe(DANO_PINCHOS)
+
+# Los del escenario son parte de los ladrillos. La pared trampa es solida y nunca se encima con el, asi
+# que se busca 1 pixel alrededor
+func _toca_pinchos() -> bool:
+	if zona_aplaste.get_overlapping_bodies().any(func(tocado): return tocado is TileMapLayer):
+		return true
+
+	var caja := _rectangulo(cuerpo).grow(1.0)
+	var alrededor := PhysicsShapeQueryParameters2D.new()
+	alrededor.shape = RectangleShape2D.new()
+	alrededor.shape.size = caja.size
+	alrededor.transform = Transform2D(0.0, caja.get_center())
+	alrededor.collision_mask = zona_aplaste.collision_mask
+	return get_world_2d().direct_space_state.intersect_shape(alrededor).any(
+		func(toque): return toque.collider is Node and toque.collider.get_parent() is PARED_TRAMPA)
+
 # --- Hielo ---
 
 # La llama la bola azul. El escudo del rojo no la detiene
@@ -237,6 +277,14 @@ func recibir_hielo(dano: int, segundos: float, _direccion_bola: int = 0) -> void
 
 func _esta_congelado() -> bool:
 	return _tiempo_congelado > 0.0
+
+# Si una bola le haria algo. A un congelado, otro hielo no le hace nada
+func se_le_puede_pegar(con_hielo: bool) -> bool:
+	return _estado != Estado.MUERTO and not (con_hielo and _esta_congelado())
+
+# El lugar que ocupa su cuerpo en el nivel
+func caja_cuerpo() -> Rect2:
+	return _rectangulo(cuerpo)
 
 # Su estado no cambia: solo deja de avanzar, y al descongelarse sigue donde se quedo
 func _seguir_congelado(delta: float) -> void:
@@ -316,12 +364,20 @@ func _distancia_para_atacar() -> float:
 		return minf(distancia_ataque, forma_golpe.shape.size.x - 1.0)
 	return distancia_ataque
 
+# A quien ataca: al mago o a una de sus aliadas, lo que vea mas cerca
 func _buscar_jugador() -> Node2D:
-	for rayo in rayos_vista:
-		var visto = rayo.get_collider()
-		if visto and visto.is_in_group("personajes") and not visto._muerto:
-			return visto
+	var vistos := rayos_vista.map(func(rayo): return rayo.get_collider())
+	for victima in _victimas():
+		if victima in vistos:
+			return victima
 	return null
+
+# El mago y sus aliadas que siguen vivos, empezando por el mas cercano
+func _victimas() -> Array[Node]:
+	var vivas := get_tree().get_nodes_in_group("victimas").filter(func(victima): return not victima._muerto)
+	var desde := cuerpo.global_position
+	vivas.sort_custom(func(a, b): return desde.distance_squared_to(a.global_position) < desde.distance_squared_to(b.global_position))
+	return vivas
 
 # Pixeles libres entre el borde del cerdo y el borde del jugador
 func _separacion(jugador: Node2D) -> float:

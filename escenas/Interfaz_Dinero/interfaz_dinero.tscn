@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Interfaz_Dinero/interfaz_dinero.gd" id="script"]
+[ext_resource type="Theme" path="res://temas/menu_principal.tres" id="tema"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Bolsa.png" id="bolsa"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Moneda_chica.png" id="moneda"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Alforja (18x18).png" id="alforja"]
+[ext_resource type="Texture2D" uid="uid://ckg8kfoqd5uf3" path="res://sprites/Tienda/Pluma (18x18).png" id="pluma"]
+
+[sub_resource type="StyleBoxFlat" id="fondo"]
+bg_color = Color(0.063, 0.039, 0.102, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.361, 0.361, 0.627, 1)
+anti_aliasing = false
+
+[sub_resource type="AtlasTexture" id="alforja_normal"]
+atlas = ExtResource("alforja")
+region = Rect2(0, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="pluma_normal"]
+atlas = ExtResource("pluma")
+region = Rect2(0, 0, 18, 18)
+
+[node name="InterfazDinero" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 70.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme = ExtResource("tema")
+script = ExtResource("script")
+
+[node name="Fondo" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("fondo")
+
+[node name="Bolsa" type="TextureRect" parent="Fondo"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 14.0
+mouse_filter = 2
+texture = ExtResource("bolsa")
+
+[node name="Total" type="Label" parent="Fondo"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 2.0
+offset_right = 36.0
+offset_bottom = 13.0
+text = "0"
+
+[node name="Moneda" type="TextureRect" parent="Fondo"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("moneda")
+
+[node name="DelNivel" type="Label" parent="Fondo"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 2.0
+offset_right = 68.0
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(1, 0.91, 0.541, 1)
+text = "+0"
+
+[node name="Alforja" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 52.0
+offset_top = 17.0
+offset_right = 70.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = SubResource("alforja_normal")
+
+[node name="Pluma" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 34.0
+offset_top = 17.0
+offset_right = 52.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = SubResource("pluma_normal")
+
+[node name="Cambio" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 16.0
+offset_right = 45.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.47, 0.39, 1)
+text = "-1"

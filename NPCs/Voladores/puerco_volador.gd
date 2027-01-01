@@ -13,6 +13,7 @@ var _tiempo_avisado: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	velocity = _velocidad_inicial()
+	_sufrir_pinchos(delta)
 	if _esta_congelado():
 		_seguir_congelado(delta)
 		return
@@ -67,8 +68,8 @@ func _seguir_congelado(delta: float) -> void:
 	_quitar_hielo(delta)
 
 func _buscar_jugador() -> Node2D:
-	for jugador: Node2D in get_tree().get_nodes_in_group("personajes"):
-		if not jugador._muerto and _ve_a(jugador):
+	for jugador: Node2D in _victimas():
+		if _ve_a(jugador):
 			return jugador
 	return null
 

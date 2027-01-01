@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://NPCs/Aliadas/bruja.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://NPCs/Aliadas/Dibujos/bruja_fuego.tres" id="dibujo"]
+[ext_resource type="AudioStream" path="res://sonidos/bola_fuego.wav" id="bola_fuego"]
+[ext_resource type="AudioStream" path="res://sonidos/bruja_desaparece.wav" id="bruja_desaparece"]
+
+[sub_resource type="RectangleShape2D" id="cuerpo"]
+size = Vector2(12, 15)
+
+[node name="BrujaFuego" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("cuerpo")
+
+[node name="Animacion" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("dibujo")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -5)
+
+[node name="Zona" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zona"]
+position = Vector2(0, -0.5)
+shape = SubResource("cuerpo")
+
+[node name="SonidoMagia" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("bola_fuego")
+volume_db = -8.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="SonidoMuere" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("bruja_desaparece")
+volume_db = -3.0
+bus = &"SFX"

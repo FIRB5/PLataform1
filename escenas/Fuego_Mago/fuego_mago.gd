@@ -30,6 +30,8 @@ const CUADRO_EN_LLAMAS = 1
 var activo: Tipo = Tipo.ROJO # El que lanza al atacar
 var _tiempo: Array[float] = [0.0, 0.0] # Segundos que le quedan al rojo y al azul
 var _reloj: float = 0.0
+# Donde esta la punta del baston cuando vuela con una bruja, desde el centro de los dos. En INF no vuela
+var punta_volando: Vector2 = Vector2.INF
 
 @onready var llama: Sprite2D = $Llama
 @onready var humo: AnimatedSprite2D = $Humo
@@ -66,6 +68,13 @@ func tomar(tipo: Tipo) -> void:
 		activo = tipo
 	_tiempo[tipo] = _duracion(tipo)
 
+# Tambien lo llena, pero si ya usaba otro fuego no se lo cambia
+func recargar(tipo: Tipo) -> void:
+	var usaba := activo
+	tomar(tipo)
+	if tiene(usaba):
+		activo = usaba
+
 # Pasa al otro fuego, solo si lo lleva
 func cambiar() -> void:
 	var otro := otro_tipo()
@@ -92,6 +101,8 @@ func _duracion(tipo: Tipo) -> float:
 	return duracion_rojo if tipo == Tipo.ROJO else duracion_azul
 
 func _punta() -> Vector2:
+	if punta_volando != Vector2.INF:
+		return punta_volando
 	if not PUNTAS.has(animacion.animation):
 		return Vector2.ZERO
 	var punta: Vector2 = PUNTAS[animacion.animation][animacion.frame]

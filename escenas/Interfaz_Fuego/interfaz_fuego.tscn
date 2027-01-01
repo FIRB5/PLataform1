@@ -4,9 +4,18 @@
 [ext_resource type="Texture2D" path="res://sprites/Antorchas/medidor_rojo (32x48).png" id="rojo"]
 [ext_resource type="Texture2D" path="res://sprites/Antorchas/medidor_azul (32x48).png" id="azul"]
 [ext_resource type="Shader" path="res://shaders/recarga.gdshader" id="recarga"]
+[ext_resource type="FontFile" path="res://temas/letra_pixel.fnt" id="letra"]
+[ext_resource type="Texture2D" path="res://sprites/Aliadas/esquivar (20x20).png" id="esquivar"]
+[ext_resource type="Texture2D" path="res://sprites/Aliadas/pose_escoba (24x24).png" id="pose"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/candado.png" id="candado"]
 
 [sub_resource type="ShaderMaterial" id="filtro_recarga"]
 shader = ExtResource("recarga")
+
+[sub_resource type="ShaderMaterial" id="filtro_evasion"]
+shader = ExtResource("recarga")
+shader_parameter/alto_cuadro = 20.0
+shader_parameter/linea = 20.0
 
 [sub_resource type="StyleBoxFlat" id="tecla"]
 bg_color = Color(0.9, 0.9, 0.94, 1)
@@ -65,5 +74,144 @@ offset_right = 28.0
 offset_bottom = 26.0
 theme_override_colors/font_color = Color(0.13, 0.13, 0.2, 1)
 text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boton" type="TextureRect" parent="Otra"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -15.0
+offset_top = 48.0
+offset_right = 15.0
+offset_bottom = 78.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Letra" type="Label" parent="Otra/Boton"]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 31.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("letra")
+theme_override_font_sizes/font_size = 20
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Evasion" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 285.0
+offset_right = 60.0
+offset_bottom = 285.0
+mouse_filter = 2
+
+[node name="Dibujo" type="Sprite2D" parent="Evasion"]
+material = SubResource("filtro_evasion")
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("esquivar")
+
+[node name="Tecla" type="Panel" parent="Evasion"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 36.0
+offset_right = 14.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("tecla")
+
+[node name="Letra" type="Label" parent="Evasion/Tecla"]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.13, 0.13, 0.2, 1)
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boton" type="TextureRect" parent="Evasion"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -15.0
+offset_top = 36.0
+offset_right = 15.0
+offset_bottom = 66.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Letra" type="Label" parent="Evasion/Boton"]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 31.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("letra")
+theme_override_font_sizes/font_size = 20
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pose" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 405.0
+offset_right = 60.0
+offset_bottom = 405.0
+mouse_filter = 2
+
+[node name="Dibujo" type="Sprite2D" parent="Pose"]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("pose")
+hframes = 3
+
+[node name="Candado" type="Sprite2D" parent="Pose"]
+visible = false
+texture_filter = 1
+position = Vector2(50, 55)
+scale = Vector2(2, 2)
+texture = ExtResource("candado")
+
+[node name="Tecla" type="Panel" parent="Pose"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 42.0
+offset_right = 14.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("tecla")
+
+[node name="Letra" type="Label" parent="Pose/Tecla"]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.13, 0.13, 0.2, 1)
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boton" type="TextureRect" parent="Pose"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -15.0
+offset_top = 42.0
+offset_right = 15.0
+offset_bottom = 72.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Letra" type="Label" parent="Pose/Boton"]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 31.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("letra")
+theme_override_font_sizes/font_size = 20
+text = "Y"
 horizontal_alignment = 1
 vertical_alignment = 1

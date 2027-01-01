@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dtwgv6mmdfuf"]
+[gd_scene load_steps=21 format=3 uid="uid://dtwgv6mmdfuf"]
 
 [ext_resource type="Script" uid="uid://0ggse4mbj1ne" path="res://escenas/escena_Principal/escena_principal.gd" id="1_26ujn"]
 [ext_resource type="PackedScene" uid="uid://mh70x5o4j53j" path="res://Nivel_1/nivel_1.tscn" id="1_s6gwk"]
@@ -6,15 +6,31 @@
 [ext_resource type="PackedScene" uid="uid://f1oo1q07mokf" path="res://Nivel_2/nivel_2.tscn" id="3_bq31u"]
 [ext_resource type="PackedScene" uid="uid://g3bmbkk1mwl2" path="res://Nivel_3/nivel_3.tscn" id="4_lkqc7"]
 [ext_resource type="PackedScene" uid="uid://bpxajgwxyjrpn" path="res://Nivel_4/nivel_4.tscn" id="5_pvl0h"]
+[ext_resource type="PackedScene" uid="uid://g3l57u7ow3io" path="res://Nivel_5/nivel_5.tscn" id="nivel_5"]
 [ext_resource type="AudioStream" uid="uid://cplptembovkbm" path="res://musica/[Unofficial] [Library of Ruina] Roland Boss Piano Ver. (Cover & artwork by SicaH) - SicaH.mp3" id="5_vldlv"]
 [ext_resource type="PackedScene" uid="uid://dloysv0t62coa" path="res://escenas/Contador_muertes/contador_muertes.tscn" id="6_a57q6"]
 [ext_resource type="PackedScene" uid="uid://d0fawldg0kq7v" path="res://escenas/controlador_partida.tscn" id="6_eriug"]
 [ext_resource type="Script" uid="uid://cs3h7m8mefbc3" path="res://escenas/escena_Principal/controladorpausa.gd" id="8_eriug"]
 [ext_resource type="PackedScene" path="res://escenas/Interfaz_Fuego/interfaz_fuego.tscn" id="interfaz_fuego"]
+[ext_resource type="Script" path="res://escenas/escena_Principal/presentacion.gd" id="presentacion"]
+[ext_resource type="PackedScene" path="res://escenas/Tienda/tienda.tscn" id="tienda"]
+[ext_resource type="PackedScene" path="res://escenas/Interfaz_Dinero/interfaz_dinero.tscn" id="interfaz_dinero"]
+[ext_resource type="AudioStream" path="res://sonidos/monedas_perder.wav" id="monedas_perder"]
+[ext_resource type="Theme" path="res://temas/menu_principal.tres" id="tema"]
+[ext_resource type="Shader" path="res://escenas/Menu_Principal/letras_de_fuego.gdshader" id="fuego"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/pared_rojo (32x48).png" id="antorcha"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/dibujo_animado.gd" id="animado"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/moneda.png" id="moneda"]
+
+[sub_resource type="ShaderMaterial" id="letras_nivel"]
+shader = ExtResource("fuego")
+shader_parameter/alto = 28.0
+shader_parameter/desde = 12.0
 
 [node name="Escena_Principal" type="Node2D" node_paths=PackedStringArray("controladorpartida")]
 script = ExtResource("1_26ujn")
-niveles = Array[PackedScene]([ExtResource("1_s6gwk"), ExtResource("3_bq31u"), ExtResource("4_lkqc7"), ExtResource("5_pvl0h"), ExtResource("2_ay0tj")])
+niveles = Array[PackedScene]([ExtResource("1_s6gwk"), ExtResource("3_bq31u"), ExtResource("4_lkqc7"), ExtResource("5_pvl0h"), ExtResource("nivel_5"), ExtResource("2_ay0tj")])
+nombres = Array[String](["EL CALABOZO", "LA GUARDIA ROJA", "LA CUEVA DE PICOS", "LOS BALLESTEROS", "VUELO DE BRUJAS"])
 controladorpartida = NodePath("ControladorPartida")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -41,6 +57,118 @@ grow_vertical = 1
 
 [node name="InterfazFuego" parent="CanvasLayer" instance=ExtResource("interfaz_fuego")]
 
+[node name="InterfazDinero" parent="CanvasLayer" instance=ExtResource("interfaz_dinero")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -218.0
+offset_top = 8.0
+offset_right = -148.0
+offset_bottom = 23.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+
 [node name="Controladorpausa" type="Node" parent="."]
 process_mode = 3
 script = ExtResource("8_eriug")
+
+[node name="Tienda" parent="." instance=ExtResource("tienda")]
+
+[node name="SonidoPerder" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("monedas_perder")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Presentacion" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 5
+visible = false
+script = ExtResource("presentacion")
+
+[node name="Todo" type="Control" parent="Presentacion"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("tema")
+
+[node name="Negro" type="ColorRect" parent="Presentacion/Todo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Lienzo" type="Control" parent="Presentacion/Todo"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+
+[node name="Antorcha1" type="Sprite2D" parent="Presentacion/Todo/Lienzo"]
+position = Vector2(78, 78)
+texture = ExtResource("antorcha")
+hframes = 8
+vframes = 4
+script = ExtResource("animado")
+cuantos = 8
+
+[node name="Antorcha2" type="Sprite2D" parent="Presentacion/Todo/Lienzo"]
+position = Vector2(306, 78)
+texture = ExtResource("antorcha")
+hframes = 8
+vframes = 4
+script = ExtResource("animado")
+cuantos = 8
+
+[node name="Numero" type="Label" parent="Presentacion/Todo/Lienzo"]
+material = SubResource("letras_nivel")
+layout_mode = 0
+offset_top = 58.0
+offset_right = 386.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.157, 0.04, 0.055, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 40
+text = "NIVEL 1"
+horizontal_alignment = 1
+
+[node name="Nombre" type="Label" parent="Presentacion/Todo/Lienzo"]
+layout_mode = 0
+offset_top = 106.0
+offset_right = 386.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+theme_override_font_sizes/font_size = 20
+text = "EL CALABOZO"
+horizontal_alignment = 1
+
+[node name="Monedas" type="HBoxContainer" parent="Presentacion/Todo/Lienzo"]
+layout_mode = 0
+offset_top = 136.0
+offset_right = 384.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Dibujo" type="TextureRect" parent="Presentacion/Todo/Lienzo/Monedas"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("moneda")
+
+[node name="Cuantas" type="Label" parent="Presentacion/Todo/Lienzo/Monedas"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "5"

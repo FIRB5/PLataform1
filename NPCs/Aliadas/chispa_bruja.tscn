@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://NPCs/Aliadas/chispa_bruja.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/bola_fuego.png" id="chispa"]
+
+[node name="ChispaBruja" type="Sprite2D"]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("chispa")
+hframes = 6
+script = ExtResource("script")

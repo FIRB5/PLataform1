@@ -1,0 +1,258 @@
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="Script" path="res://escenas/Bloques/reja.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Bloques/Reja_Barrotes (48x48).png" id="barrotes"]
+[ext_resource type="Texture2D" path="res://sprites/Bloques/Reja_Puerco (48x64).png" id="puerco"]
+[ext_resource type="AudioStream" path="res://sonidos/bloque_golpe.wav" id="bloque_golpe"]
+[ext_resource type="AudioStream" path="res://sonidos/escudo_bloqueo.wav" id="escudo_bloqueo"]
+[ext_resource type="AudioStream" path="res://sonidos/reja_romper.wav" id="reja_romper"]
+[ext_resource type="AudioStream" path="res://sonidos/choque_reja.wav" id="choque"]
+
+[sub_resource type="AudioStreamRandomizer" id="choque_variado"]
+random_pitch = 1.06
+streams_count = 1
+stream_0/stream = ExtResource("choque")
+
+[sub_resource type="AtlasTexture" id="c0"]
+atlas = ExtResource("barrotes")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c1"]
+atlas = ExtResource("barrotes")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c2"]
+atlas = ExtResource("barrotes")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c3"]
+atlas = ExtResource("barrotes")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c4"]
+atlas = ExtResource("barrotes")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c5"]
+atlas = ExtResource("barrotes")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c6"]
+atlas = ExtResource("barrotes")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c7"]
+atlas = ExtResource("barrotes")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c8"]
+atlas = ExtResource("barrotes")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c9"]
+atlas = ExtResource("barrotes")
+region = Rect2(432, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c10"]
+atlas = ExtResource("barrotes")
+region = Rect2(480, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c11"]
+atlas = ExtResource("barrotes")
+region = Rect2(528, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c12"]
+atlas = ExtResource("barrotes")
+region = Rect2(576, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c13"]
+atlas = ExtResource("barrotes")
+region = Rect2(624, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c14"]
+atlas = ExtResource("barrotes")
+region = Rect2(672, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c15"]
+atlas = ExtResource("barrotes")
+region = Rect2(720, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="c16"]
+atlas = ExtResource("puerco")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c17"]
+atlas = ExtResource("puerco")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c18"]
+atlas = ExtResource("puerco")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c19"]
+atlas = ExtResource("puerco")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c20"]
+atlas = ExtResource("puerco")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c21"]
+atlas = ExtResource("puerco")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c22"]
+atlas = ExtResource("puerco")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="c23"]
+atlas = ExtResource("puerco")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="cuadros"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c0")
+}],
+"loop": false,
+"name": &"entero_barrotes",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c8")
+}],
+"loop": false,
+"name": &"entero_barrotes_unido",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c16")
+}],
+"loop": false,
+"name": &"entero_puerco",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("c5")
+}, {
+"duration": 1.0,
+"texture": SubResource("c6")
+}, {
+"duration": 1.0,
+"texture": SubResource("c7")
+}],
+"loop": false,
+"name": &"romper_barrotes",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c9")
+}, {
+"duration": 1.0,
+"texture": SubResource("c10")
+}, {
+"duration": 1.0,
+"texture": SubResource("c11")
+}, {
+"duration": 1.0,
+"texture": SubResource("c12")
+}, {
+"duration": 1.0,
+"texture": SubResource("c13")
+}, {
+"duration": 1.0,
+"texture": SubResource("c14")
+}, {
+"duration": 1.0,
+"texture": SubResource("c15")
+}],
+"loop": false,
+"name": &"romper_barrotes_unido",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("c17")
+}, {
+"duration": 1.0,
+"texture": SubResource("c18")
+}, {
+"duration": 1.0,
+"texture": SubResource("c19")
+}, {
+"duration": 1.0,
+"texture": SubResource("c20")
+}, {
+"duration": 1.0,
+"texture": SubResource("c21")
+}, {
+"duration": 1.0,
+"texture": SubResource("c22")
+}, {
+"duration": 1.0,
+"texture": SubResource("c23")
+}],
+"loop": false,
+"name": &"romper_puerco",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(16, 16)
+
+[node name="Reja" type="StaticBody2D" groups=["rejas"]]
+collision_mask = 0
+script = ExtResource("script")
+lo_dana_el_rojo = false
+
+[node name="Animacion" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("cuadros")
+animation = &"entero_barrotes"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("forma")
+
+[node name="SonidoGolpe" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("bloque_golpe")
+volume_db = -6.0
+pitch_scale = 1.3
+bus = &"SFX"
+
+[node name="SonidoResiste" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("escudo_bloqueo")
+volume_db = -8.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="SonidoRomper" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("reja_romper")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SonidoEmbestido" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("reja_romper")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SonidoChoque" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("choque_variado")
+volume_db = -4.0
+bus = &"SFX"

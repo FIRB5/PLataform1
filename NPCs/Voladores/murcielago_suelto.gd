@@ -72,9 +72,9 @@ func _altura_en(avance: float) -> float:
 	return _linea - altura_ola * sin(TAU * avance / largo_ola)
 
 func _mago_cerca() -> Node2D:
-	for mago: Node2D in get_tree().get_nodes_in_group("personajes"):
+	for mago: Node2D in _victimas():
 		var centro := _centro(mago)
-		if not mago._muerto and centro.distance_to(cuerpo.global_position) < ALCANCE_VUELO and _despejado(cuerpo.global_position, centro):
+		if centro.distance_to(cuerpo.global_position) < ALCANCE_VUELO and _despejado(cuerpo.global_position, centro):
 			return mago
 	return null
 
@@ -123,6 +123,10 @@ func _empezar_cambio(nombre: StringName) -> void:
 func _terminar_cambio() -> void:
 	_suelto = true
 	_quedarse_bajo()
+
+func _sufrir_pinchos(delta: float) -> void:
+	if _fase != Fase.CAMBIAR:
+		super(delta)
 
 func recibir_golpe(dano: int, direccion_bola: int = 0) -> void:
 	if _fase != Fase.CAMBIAR:

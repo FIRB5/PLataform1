@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3 uid="uid://bgsm4wduxdo1t"]
+
+[ext_resource type="Texture2D" uid="uid://cht3s0eggu6nb" path="res://sprites/Aliadas/Escudo (24x24).png" id="hoja0"]
+[ext_resource type="Texture2D" uid="uid://qufrq4mqatxa" path="res://sprites/Aliadas/Escudo_roto (24x24).png" id="hoja1"]
+
+[sub_resource type="AtlasTexture" id="hoja0_0"]
+atlas = ExtResource("hoja0")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_1"]
+atlas = ExtResource("hoja0")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_2"]
+atlas = ExtResource("hoja0")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_3"]
+atlas = ExtResource("hoja0")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_4"]
+atlas = ExtResource("hoja0")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_5"]
+atlas = ExtResource("hoja0")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_0"]
+atlas = ExtResource("hoja1")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_1"]
+atlas = ExtResource("hoja1")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_2"]
+atlas = ExtResource("hoja1")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_3"]
+atlas = ExtResource("hoja1")
+region = Rect2(72, 0, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_2")
+}],
+"loop": false,
+"name": &"aparece",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_5")
+}],
+"loop": true,
+"name": &"gira",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_3")
+}],
+"loop": false,
+"name": &"roto",
+"speed": 12.0
+}]

@@ -1,0 +1,282 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/tienda.gd" id="script"]
+[ext_resource type="Script" path="res://escenas/Tienda/mago_tienda.gd" id="mago"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/dibujo_animado.gd" id="animado"]
+[ext_resource type="Theme" path="res://temas/menu_principal.tres" id="tema"]
+[ext_resource type="Resource" path="res://escenas/Tienda/Articulos/alforja.tres" id="alforja"]
+[ext_resource type="Resource" path="res://escenas/Tienda/Articulos/escudo.tres" id="escudo"]
+[ext_resource type="Resource" path="res://escenas/Tienda/Articulos/pluma.tres" id="pluma"]
+[ext_resource type="PackedScene" path="res://escenas/Tienda/puesto.tscn" id="puesto"]
+[ext_resource type="PackedScene" path="res://escenas/Tienda/letrero_tecla.tscn" id="tecla"]
+[ext_resource type="PackedScene" path="res://escenas/Interfaz_Dinero/interfaz_dinero.tscn" id="dinero"]
+[ext_resource type="SpriteFrames" path="res://escenas/Persoonaje/Sprite_frames_personsaje.tres" id="cuadros"]
+[ext_resource type="SpriteFrames" path="res://NPCs/Aliadas/Dibujos/princesa.tres" id="princesa"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Cuarto.png" id="cuarto"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Mostrador.png" id="mostrador"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Vendedor (32x32).png" id="vendedor"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Puerta (40x44).png" id="puerta"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/pared_rojo (32x48).png" id="antorcha"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/resplandor_rojo (48x48).png" id="resplandor"]
+[ext_resource type="AudioStream" path="res://sonidos/tienda_puerta.wav" id="s_puerta"]
+[ext_resource type="AudioStream" path="res://sonidos/tienda_comprar.wav" id="s_comprar"]
+[ext_resource type="AudioStream" path="res://sonidos/tienda_no_alcanza.wav" id="s_no"]
+[ext_resource type="AudioStream" path="res://sonidos/tienda_gratis.wav" id="s_gratis"]
+
+[sub_resource type="StyleBoxFlat" id="letrero"]
+bg_color = Color(0.063, 0.039, 0.102, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.361, 0.361, 0.627, 1)
+anti_aliasing = false
+
+[node name="Tienda" type="CanvasLayer"]
+process_mode = 3
+layer = 4
+visible = false
+script = ExtResource("script")
+articulos = Array[Resource]([ExtResource("alforja"), ExtResource("escudo"), ExtResource("pluma")])
+
+[node name="Todo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("tema")
+
+[node name="Cuarto" type="Control" parent="Todo"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Negro" type="ColorRect" parent="Todo/Cuarto"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Lienzo" type="Control" parent="Todo/Cuarto"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+
+[node name="Fondo" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(24, 20)
+texture = ExtResource("cuarto")
+centered = false
+
+[node name="Resplandor1" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(102, 98)
+texture = ExtResource("resplandor")
+hframes = 8
+vframes = 1
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 10.0
+
+[node name="Antorcha1" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(102, 100)
+texture = ExtResource("antorcha")
+hframes = 8
+vframes = 4
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 10.0
+
+[node name="Resplandor2" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(264, 98)
+texture = ExtResource("resplandor")
+hframes = 8
+vframes = 1
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 10.0
+
+[node name="Antorcha2" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(264, 100)
+texture = ExtResource("antorcha")
+hframes = 8
+vframes = 4
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 10.0
+
+[node name="ResplandorSalida" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(62, 134)
+texture = ExtResource("resplandor")
+hframes = 8
+vframes = 1
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 10.0
+
+[node name="Salida" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(62, 126)
+texture = ExtResource("puerta")
+hframes = 10
+vframes = 3
+frame = 25
+
+[node name="Vendedor" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(310, 119)
+texture = ExtResource("vendedor")
+hframes = 8
+vframes = 2
+script = ExtResource("animado")
+desde = 0
+cuantos = 8
+velocidad = 6.0
+
+[node name="Mostrador" type="Sprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(308, 135)
+texture = ExtResource("mostrador")
+
+[node name="Puestos" type="Node2D" parent="Todo/Cuarto/Lienzo"]
+
+[node name="Puesto1" parent="Todo/Cuarto/Lienzo/Puestos" instance=ExtResource("puesto")]
+position = Vector2(144, 148)
+
+[node name="Puesto2" parent="Todo/Cuarto/Lienzo/Puestos" instance=ExtResource("puesto")]
+position = Vector2(192, 148)
+
+[node name="Puesto3" parent="Todo/Cuarto/Lienzo/Puestos" instance=ExtResource("puesto")]
+position = Vector2(240, 148)
+
+[node name="Princesa" type="AnimatedSprite2D" parent="Todo/Cuarto/Lienzo"]
+visible = false
+position = Vector2(84, 141)
+sprite_frames = ExtResource("princesa")
+animation = &"idle"
+offset = Vector2(0, -5)
+flip_h = true
+
+[node name="Mago" type="AnimatedSprite2D" parent="Todo/Cuarto/Lienzo"]
+position = Vector2(62, 141)
+sprite_frames = ExtResource("cuadros")
+animation = &"idle"
+flip_h = true
+script = ExtResource("mago")
+desde = 46.0
+hasta = 270.0
+
+[node name="Tecla" parent="Todo/Cuarto/Lienzo" instance=ExtResource("tecla")]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 79.0
+offset_right = 200.0
+offset_bottom = 94.0
+
+[node name="Letrero" type="Panel" parent="Todo/Cuarto/Lienzo"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 170.0
+offset_right = 360.0
+offset_bottom = 210.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("letrero")
+
+[node name="Nombre" type="Label" parent="Todo/Cuarto/Lienzo/Letrero"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 200.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "ALFORJA"
+
+[node name="Clase" type="Label" parent="Todo/Cuarto/Lienzo/Letrero"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 4.0
+offset_right = 329.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.588, 0.588, 0.804, 1)
+text = "EQUIPO"
+horizontal_alignment = 2
+
+[node name="Detalle" type="Label" parent="Todo/Cuarto/Lienzo/Letrero"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 15.0
+offset_right = 329.0
+offset_bottom = 38.0
+text = "AL MORIR PIERDES 1 MONEDA DEL TOTAL, NO TODAS.\nNO CUIDA LAS QUE TOMASTE EN ESTE NIVEL."
+
+[node name="Titulo" type="Label" parent="Todo/Cuarto/Lienzo/Letrero"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 337.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = ""
+horizontal_alignment = 1
+
+[node name="Mensaje" type="Label" parent="Todo/Cuarto/Lienzo/Letrero"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 337.0
+offset_bottom = 31.0
+text = ""
+horizontal_alignment = 1
+
+[node name="Dinero" parent="Todo/Cuarto/Lienzo" instance=ExtResource("dinero")]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 3.0
+offset_right = 360.0
+offset_bottom = 18.0
+
+[node name="Telon" type="ColorRect" parent="Todo"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SonidoPuerta" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_puerta")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SonidoComprar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_comprar")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SonidoNoAlcanza" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_no")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SonidoGratis" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_gratis")
+volume_db = -4.0
+bus = &"SFX"

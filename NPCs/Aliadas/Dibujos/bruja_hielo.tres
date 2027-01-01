@@ -1,0 +1,265 @@
+[gd_resource type="SpriteFrames" load_steps=39 format=3 uid="uid://2esvixhyifsf"]
+
+[ext_resource type="Texture2D" uid="uid://i2ep0xammssl" path="res://sprites/Aliadas/bruja_hielo/Caida (24x24).png" id="hoja0"]
+[ext_resource type="Texture2D" uid="uid://2e4d5h8ll5oa" path="res://sprites/Aliadas/bruja_hielo/Caminar (24x24).png" id="hoja1"]
+[ext_resource type="Texture2D" uid="uid://d4h03m8j6lukn" path="res://sprites/Aliadas/bruja_hielo/Idle (24x24).png" id="hoja2"]
+[ext_resource type="Texture2D" uid="uid://kpp71s3x4mww" path="res://sprites/Aliadas/bruja_hielo/Magia (24x24).png" id="hoja3"]
+[ext_resource type="Texture2D" uid="uid://cpv0aia71x7r8" path="res://sprites/Aliadas/bruja_hielo/Muerte (24x24).png" id="hoja4"]
+[ext_resource type="Texture2D" uid="uid://oy5gbn76602d" path="res://sprites/Aliadas/bruja_hielo/Salto (24x24).png" id="hoja5"]
+
+[sub_resource type="AtlasTexture" id="hoja0_0"]
+atlas = ExtResource("hoja0")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja0_1"]
+atlas = ExtResource("hoja0")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_0"]
+atlas = ExtResource("hoja1")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_1"]
+atlas = ExtResource("hoja1")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_2"]
+atlas = ExtResource("hoja1")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_3"]
+atlas = ExtResource("hoja1")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_4"]
+atlas = ExtResource("hoja1")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja1_5"]
+atlas = ExtResource("hoja1")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_0"]
+atlas = ExtResource("hoja2")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_1"]
+atlas = ExtResource("hoja2")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_2"]
+atlas = ExtResource("hoja2")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_3"]
+atlas = ExtResource("hoja2")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_4"]
+atlas = ExtResource("hoja2")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_5"]
+atlas = ExtResource("hoja2")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_6"]
+atlas = ExtResource("hoja2")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja2_7"]
+atlas = ExtResource("hoja2")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_0"]
+atlas = ExtResource("hoja3")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_1"]
+atlas = ExtResource("hoja3")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_2"]
+atlas = ExtResource("hoja3")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_3"]
+atlas = ExtResource("hoja3")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_4"]
+atlas = ExtResource("hoja3")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_5"]
+atlas = ExtResource("hoja3")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_6"]
+atlas = ExtResource("hoja3")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja3_7"]
+atlas = ExtResource("hoja3")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_0"]
+atlas = ExtResource("hoja4")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_1"]
+atlas = ExtResource("hoja4")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_2"]
+atlas = ExtResource("hoja4")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_3"]
+atlas = ExtResource("hoja4")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_4"]
+atlas = ExtResource("hoja4")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja4_5"]
+atlas = ExtResource("hoja4")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja5_0"]
+atlas = ExtResource("hoja5")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="hoja5_1"]
+atlas = ExtResource("hoja5")
+region = Rect2(24, 0, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_1")
+}],
+"loop": true,
+"name": &"caida",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_5")
+}],
+"loop": true,
+"name": &"caminar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja3_7")
+}],
+"loop": false,
+"name": &"magia",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja4_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja4_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja4_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja4_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja4_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja4_5")
+}],
+"loop": false,
+"name": &"muerte",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja5_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja5_1")
+}],
+"loop": true,
+"name": &"salto",
+"speed": 6.0
+}]

@@ -8,6 +8,7 @@ extends Area2D
 
 # Capa 6: las plataformas delgadas, fijas o moviles. Las bolas las atraviesan
 const CAPA_PLATAFORMA = 1 << 5
+const CAPA_MONEDA = 4
 
 var direccion: int = -1 # -1 izquierda, 1 derecha. El sprite original mira a la izquierda
 var _exploto: bool = false
@@ -16,6 +17,9 @@ var _exploto: bool = false
 
 func _ready() -> void:
 	body_shape_entered.connect(_on_body_shape_entered)
+	if congela > 0.0:
+		set_collision_mask_value(CAPA_MONEDA, true)
+		area_entered.connect(_on_area_entered)
 	animacion.flip_h = direccion > 0
 	animacion.play("vuelo")
 
@@ -33,7 +37,7 @@ func _on_body_shape_entered(rid: RID, cuerpo: Node2D, _forma_cuerpo: int, _forma
 	# Si toca dos cosas a la vez, solo cuenta la primera
 	if _exploto or PhysicsServer2D.body_get_collision_layer(rid) & CAPA_PLATAFORMA:
 		return
-	_exploto = true
+	_explotar()
 
 	var dano := randi_range(dano_minimo, dano_maximo)
 	if congela > 0.0:
@@ -42,5 +46,13 @@ func _on_body_shape_entered(rid: RID, cuerpo: Node2D, _forma_cuerpo: int, _forma
 	elif cuerpo.has_method("recibir_golpe"):
 		cuerpo.recibir_golpe(dano, direccion)
 
+# La azul congela las monedas que toca. La roja las atraviesa
+func _on_area_entered(area: Area2D) -> void:
+	var moneda := area.get_parent()
+	if not _exploto and moneda.has_method("congelar") and moneda.congelar():
+		_explotar()
+
+func _explotar() -> void:
+	_exploto = true
 	animacion.play("impacto")
 	animacion.animation_finished.connect(queue_free)

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/puerta_tienda.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://escenas/Tienda/dibujo_puerta.tres" id="dibujo"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/resplandor_rojo (48x48).png" id="resplandor"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/dibujo_animado.gd" id="animado"]
+[ext_resource type="PackedScene" path="res://escenas/Tienda/letrero_tecla.tscn" id="tecla"]
+[ext_resource type="AudioStream" path="res://sonidos/tienda_puerta.wav" id="puerta"]
+
+[node name="PuertaTienda" type="Node2D"]
+z_index = -1
+script = ExtResource("script")
+
+[node name="Resplandor" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("resplandor")
+hframes = 8
+script = ExtResource("animado")
+cuantos = 8
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -22)
+sprite_frames = ExtResource("dibujo")
+animation = &"aparece"
+
+[node name="Tecla" parent="." instance=ExtResource("tecla")]
+visible = false
+z_index = 5
+offset_left = -7.0
+offset_top = -52.0
+offset_right = 8.0
+offset_bottom = -37.0
+
+[node name="Sonido" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("puerta")
+volume_db = -4.0
+bus = &"SFX"

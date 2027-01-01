@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/letrero_tecla.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/tecla.png" id="tecla"]
+[ext_resource type="Theme" path="res://temas/menu_principal.tres" id="tema"]
+
+[node name="LetreroTecla" type="TextureRect"]
+texture_filter = 1
+offset_right = 15.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme = ExtResource("tema")
+texture = ExtResource("tecla")
+script = ExtResource("script")
+
+[node name="Letra" type="Label" parent="."]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.196, 0.118, 0.235, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1

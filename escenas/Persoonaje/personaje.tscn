@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bganb4wny4r6r"]
+[gd_scene load_steps=10 format=3 uid="uid://bganb4wny4r6r"]
 
 [ext_resource type="SpriteFrames" uid="uid://4rcxkd4c22tg" path="res://escenas/Persoonaje/Sprite_frames_personsaje.tres" id="1_un2ib"]
 [ext_resource type="Script" uid="uid://ca3ggdtny541f" path="res://escenas/Persoonaje/personaje.gd" id="1_xwjv3"]
 [ext_resource type="Material" uid="uid://twxdxpy0ag8y" path="res://escenas/Persoonaje/Material_personaje_rojo.tres" id="2_2qi61"]
 [ext_resource type="PackedScene" path="res://escenas/Fuego_Mago/fuego_mago.tscn" id="fuego"]
 [ext_resource type="AudioStream" path="res://sonidos/bola_fuego.wav" id="sonido"]
+[ext_resource type="PackedScene" path="res://escenas/Pluma_Fenix/pluma_fenix.tscn" id="pluma"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwjv3"]
 size = Vector2(12, 15)
@@ -36,6 +37,8 @@ sprite_frames = ExtResource("1_un2ib")
 animation = &"run"
 
 [node name="Fuego" parent="." instance=ExtResource("fuego")]
+
+[node name="PlumaFenix" parent="." instance=ExtResource("pluma")]
 
 [node name="SonidoBola" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("Sonido_variado")

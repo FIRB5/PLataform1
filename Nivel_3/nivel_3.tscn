@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://g3bmbkk1mwl2"]
+[gd_scene load_steps=12 format=4 uid="uid://g3bmbkk1mwl2"]
 
 [ext_resource type="PackedScene" uid="uid://d1u37nludd80k" path="res://escenas/Bordes/bordes.tscn" id="1_8r8ft"]
 [ext_resource type="PackedScene" uid="uid://bganb4wny4r6r" path="res://escenas/Persoonaje/personaje.tscn" id="2_llt8r"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://u1lgyd114w60" path="res://escenas/Trampa/pared.tscn" id="8_2yrpt"]
 [ext_resource type="PackedScene" uid="uid://blrurjv3crmjm" path="res://NPCs/green_Pig/green_pig.tscn" id="9_iqqyv"]
 [ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="10_wtjd4"]
+[ext_resource type="PackedScene" path="res://escenas/Bloques/hielo_con_moneda.tscn" id="11_1jcx2"]
 
 [node name="Nivel_3" type="Node2D"]
 
@@ -108,10 +109,7 @@ position = Vector2(-157, -30)
 position = Vector2(77, 3)
 
 [node name="Moneda5" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
-position = Vector2(203, 103)
-
-[node name="Moneda8" parent="ContenedorMonedas" instance=ExtResource("7_7puts")]
-position = Vector2(-160, -91)
+position = Vector2(200, 96)
 
 [node name="pared_trampa3" parent="." instance=ExtResource("8_2yrpt")]
 position = Vector2(-186, -7)
@@ -150,7 +148,7 @@ position = Vector2(-186, -24)
 velocidad = 40.0
 
 [node name="pared_trampa" parent="pared_trampa" instance=ExtResource("8_2yrpt")]
-position = Vector2(193, -62)
+position = Vector2(192, -63)
 velocidad = 20.0
 
 [node name="GreenPig" parent="." instance=ExtResource("9_iqqyv")]
@@ -175,3 +173,6 @@ color = 1
 position = Vector2(184, 104)
 scale = Vector2(0.5, 0.5)
 diseno = 1
+
+[node name="HieloConMoneda" parent="." instance=ExtResource("11_1jcx2")]
+position = Vector2(-184, -88)

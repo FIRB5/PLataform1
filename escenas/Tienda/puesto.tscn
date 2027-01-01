@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/puesto.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Antorchas/resplandor_rojo (48x48).png" id="resplandor"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/dibujo_animado.gd" id="animado"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Alforja (18x18).png" id="icono"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Moneda_chica.png" id="moneda"]
+[ext_resource type="Theme" path="res://temas/menu_principal.tres" id="tema"]
+
+[node name="Puesto" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Resplandor" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -28)
+texture = ExtResource("resplandor")
+hframes = 8
+script = ExtResource("animado")
+cuantos = 8
+
+[node name="Icono" type="Sprite2D" parent="."]
+position = Vector2(0, -28)
+texture = ExtResource("icono")
+hframes = 2
+
+[node name="Precio" type="HBoxContainer" parent="."]
+offset_left = -20.0
+offset_top = -52.0
+offset_right = 20.0
+offset_bottom = -41.0
+mouse_filter = 2
+theme = ExtResource("tema")
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Cuanto" type="Label" parent="Precio"]
+layout_mode = 2
+text = "5"
+
+[node name="Moneda" type="TextureRect" parent="Precio"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("moneda")
+
+[node name="Tuyo" type="Label" parent="."]
+visible = false
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 21.0
+offset_bottom = -19.0
+theme = ExtResource("tema")
+theme_override_colors/font_color = Color(0.431, 0.376, 0.549, 1)
+text = "TUYO"
+horizontal_alignment = 1

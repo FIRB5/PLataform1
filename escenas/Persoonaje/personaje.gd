@@ -9,6 +9,9 @@ signal personaje_muerto
 @export var tiempo_reinicio: float = 3.0 # Segundos que hay que mantener la tecla para morir y reiniciar
 @export var margen_orilla: float = 0.1 # Segundos que todavia puede saltar despues de salirse de la orilla (coyote time)
 @export var margen_salto: float = 0.1 # Segundos que se guarda el salto si lo pide antes de tocar el piso (jump buffer)
+@export var tiempo_inmune: float = 1.5 # Segundos sin recibir dano despues de que se rompe el escudo de la princesa
+@export var aceleracion_hielo: float = 500.0 # Que tan rapido agarra velocidad o da la vuelta sobre hielo. Normal es de inmediato
+@export var freno_hielo: float = 350.0 # Que tan rapido se detiene solo sobre hielo. Mientras mas bajo, mas resbala
 @export var margen_lanzado: float = 0.15 # Segundos antes o despues de que lo lance un jabali en los que saltar duplica la altura
 
 var _muerto: bool
@@ -24,6 +27,12 @@ var _ventana_lanzado: float = 0.0 # Segundos que le quedan para duplicarlo
 var _desde_salto: float = INF # Segundos desde que pidio saltar
 var _reinicio_listo: bool = false # Falso hasta que suelta la tecla, para no morir otra vez al reaparecer
 var _fuego_ataque: FUEGO_MAGO.Tipo # Con cual empezo el ataque, aunque cambie a la mitad
+var _inmune: float = 0.0 # Segundos que le quedan sin recibir dano
+var salto: bool = false # Si pidio saltar desde la ultima vez que piso. Solo asi se sube a una escoba
+var _en_hielo: bool = false # Si lo ultimo que piso resbala. Saltando sigue con ese impulso
+var _topado: bool = false # Si en el cuadro anterior ya estaba chocando con una reja o un bloque rompible
+var escoba: Node2D # La bruja que lo lleva volando
+var escudo: Node2D # El que le puso la princesa o el que compro
 
 const SPEED = 200.0
 const JUMP_VELOCITY = -300.0
@@ -33,8 +42,12 @@ const ESCALON = 5.0
 const ROJO_REINICIO = Color(3.5, 0.15, 0.15)
 
 const FUEGO_MAGO = preload("res://escenas/Fuego_Mago/fuego_mago.gd")
+const ESCUDO = preload("res://NPCs/Aliadas/escudo.tscn")
 
 # Lo que lanza cada fuego: primero el rojo y luego el azul
+# Capa 7: el lomo de los murcielagos. Solo lo pisa a pie
+const CAPA_LOMO = 7
+
 const BOLAS = [
 	preload("res://escenas/Proyectil/bola_fuego.tscn"),
 	preload("res://escenas/Proyectil/bola_azul.tscn"),
@@ -47,13 +60,22 @@ const CUADRO_DISPARO = 1
 const PUNTA_BASTON = Vector2(7, -2)
 
 @onready var fuego: Node2D = $Fuego
+@onready var pluma: Node2D = $PlumaFenix
+# Con la que choca y con la que recibe golpes
+@onready var _formas: Array[CollisionShape2D] = [$CollisionShape2D, $Area2D/CollisionShape2D]
+@onready var _cuerpos: Array[Shape2D] = [_formas[0].shape, _formas[1].shape]
+@onready var _lugares: Array[Vector2] = [_formas[0].position, _formas[1].position]
+var _formas_escoba: Array[CollisionShape2D] = [] # Las que se agregan volando, para la bruja y el palo
 @onready var sonido_bola: AudioStreamPlayer2D = $SonidoBola
 @onready var barra_reinicio: ColorRect = $BarraReinicio
 @onready var relleno_reinicio: ColorRect = $BarraReinicio/Relleno
+@onready var _lugar_barra: Vector2 = barra_reinicio.position
 
 func _ready():
 	add_to_group("personajes")
+	add_to_group("victimas") # A quienes atacan los enemigos. Las aliadas tambien estan aqui
 	area_2d.body_entered.connect(_on_area_2d_body_entered)
+	equipar()
 
 func _physics_process(delta: float) -> void:
 	
@@ -61,9 +83,19 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if _pidio_reiniciar(delta):
-		_morir()
+		_morir(false)
 		return
 	_mostrar_reinicio()
+	_gastar_inmunidad(delta)
+
+	# Volando con una bruja, ella lo mueve
+	if escoba:
+		escoba.volar(delta)
+		_topar()
+		_usar_fuego(delta)
+		if _atacando:
+			_atacar()
+		return
 
 	# Add the gravity.
 	if not is_on_floor():
@@ -79,23 +111,46 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
+	# Con la palanca a medias tambien camina a velocidad completa
+	var direction := signf(Input.get_axis("ui_left", "ui_right"))
+	if is_on_floor():
+		_en_hielo = _pisa_hielo()
+	if _en_hielo and is_on_floor() and direction:
+		velocity.x = move_toward(velocity.x, direction * SPEED, aceleracion_hielo * delta)
+	elif direction:
 		velocity.x = direction * SPEED
+	elif _en_hielo:
+		velocity.x = move_toward(velocity.x, 0, freno_hielo * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
-	if velocity.x != 0:
-		animacion.flip_h = (velocity.x > 0)
+	if direction:
+		animacion.flip_h = (direction > 0)
 
 	_subir_escalon(delta)
 	move_and_slide()
-	
-	_tiempo_recarga = maxf(_tiempo_recarga - delta, 0.0)
+	_topar()
+	_usar_fuego(delta)
+
+	#animacion
+	if _atacando:
+		_atacar()
+	elif !is_on_floor():
+		animacion.play("jump")
+	elif velocity.x !=0 and (direction or not _en_hielo):
+		animacion.play ("run")
+	else:
+		animacion.play("idle")
+
+
+func _usar_fuego(delta: float) -> void:
+	# En la escoba ataca mas rapido
+	_tiempo_recarga = maxf(_tiempo_recarga - delta * animacion.speed_scale, 0.0)
 	if Input.is_action_just_pressed("cambiar_fuego"):
 		fuego.cambiar()
 
-	if Input.is_action_just_pressed("atacar") and not _atacando and _tiempo_recarga <= 0.0:
+	var esquivando: bool = escoba and escoba.esquivando()
+	if Input.is_action_just_pressed("atacar") and not _atacando and not esquivando and _tiempo_recarga <= 0.0:
 		if fuego.tiene_alguno():
 			_atacando = true
 			_tiempo_recarga = recarga
@@ -104,16 +159,6 @@ func _physics_process(delta: float) -> void:
 			animacion.play(ANIMACIONES_ATAQUE[_fuego_ataque])
 		else:
 			fuego.humear()
-
-	#animacion
-	if _atacando:
-		_atacar()
-	elif !is_on_floor():
-		animacion.play("jump")
-	elif velocity.x !=0:
-		animacion.play ("run")
-	else:
-		animacion.play("idle")
 
 
 func _atacar() -> void:
@@ -133,12 +178,21 @@ func fraccion_recarga() -> float:
 func _lanzar_bola() -> void:
 	# El sprite original mira a la izquierda
 	var lado := 1 if animacion.flip_h else -1
-	var bola: Node2D = BOLAS[_fuego_ataque].instantiate()
+	agregar_bola(_fuego_ataque, lado, global_position + (escoba.punta_disparo() if escoba else Vector2(PUNTA_BASTON.x * lado, PUNTA_BASTON.y)))
+	# Volando, la bruja ataca a la vez por enfrente de la escoba, con su propio fuego
+	if escoba and escoba.puede_atacar():
+		agregar_bola(escoba.fuego, escoba.lado_frente(), global_position + escoba.punta_escoba())
+	# Y las brujas que lo siguen, si su fuego es el mismo
+	get_tree().call_group("brujas", "atacar_con_el", _fuego_ataque, lado)
+	sonido_bola.play()
+
+
+func agregar_bola(tipo: FUEGO_MAGO.Tipo, lado: int, desde: Vector2) -> void:
+	var bola: Node2D = BOLAS[tipo].instantiate()
 	bola.direccion = lado
-	bola.position = position + Vector2(PUNTA_BASTON.x * lado, PUNTA_BASTON.y)
 	# Se agrega al nivel y no al mago, para que no se mueva con el y se borre al reiniciar
 	get_parent().add_child(bola)
-	sonido_bola.play()
+	bola.global_position = desde
 
 
 # Perdona saltar un poco tarde, recien salido de la orilla, o un poco antes de pisar
@@ -148,10 +202,13 @@ func _saltar(delta: float) -> void:
 		_tiempo_salto = margen_salto
 	if is_on_floor():
 		_tiempo_orilla = margen_orilla
+		salto = false
+	salto = salto or lo_pide
 
 	if (lo_pide or _tiempo_salto > 0.0) and (is_on_floor() or _tiempo_orilla > 0.0):
 		# Si solto la tecla antes de pisar, sale corto como cualquier toque
 		velocity.y = JUMP_VELOCITY if Input.is_action_pressed("saltar") else JUMP_VELOCITY / 2.0
+		salto = true
 		# Los dos se gastan al saltar, para que no pueda volver a hacerlo en el aire
 		_tiempo_salto = 0.0
 		_tiempo_orilla = 0.0
@@ -163,7 +220,7 @@ func _saltar(delta: float) -> void:
 # La llama un jabali para sacarlo volando de su lomo. Sube a la misma velocidad que un salto, pero durante
 # mas tiempo. Si salta a la vez, sube el doble. En ya_subio va lo que se despego del lomo con ese salto
 func lanzar(altura: float, ya_subio: float = 0.0) -> void:
-	if _muerto:
+	if _muerto or escoba:
 		return
 	_altura_lanzado = altura
 	_meta_lanzado = global_position.y + ya_subio - altura
@@ -224,6 +281,29 @@ func _subir_escalon(delta: float) -> void:
 		global_position += sube
 
 
+# Cuenta lo que tiene bajo el centro de los pies, o bajo una orilla si el centro le queda en el aire
+func _pisa_hielo() -> bool:
+	for x: float in [0.0, -5.0, 5.0]:
+		var desde := global_position + Vector2(x, 0.0)
+		var consulta := PhysicsRayQueryParameters2D.create(desde, desde + Vector2(0.0, 11.0), 1, [get_rid()])
+		var piso := get_world_2d().direct_space_state.intersect_ray(consulta)
+		if piso:
+			return "resbala" in piso.collider and piso.collider.resbala
+	return false
+
+
+# Al chocar de lado con una reja o un bloque rompible hace ruido, y los jabalies lo oyen. Empujandola no se repite
+func _topar() -> void:
+	var topado: Object = null
+	for i in get_slide_collision_count():
+		var choque := get_slide_collision(i)
+		if absf(choque.get_normal().x) > 0.7 and choque.get_collider() and choque.get_collider().has_method("recibir_choque"):
+			topado = choque.get_collider()
+	if topado and not _topado:
+		topado.recibir_choque()
+	_topado = topado != null
+
+
 # Para cuando se queda trabado. Si suelta la tecla, la cuenta empieza de nuevo
 func _pidio_reiniciar(delta: float) -> bool:
 	if not Input.is_action_pressed("reiniciar"):
@@ -243,23 +323,168 @@ func _mostrar_reinicio() -> void:
 
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
-	_morir()
+	_recibir_golpe()
 
 
-func _morir() -> void:
+# Volando, el golpe lo recibe la bruja. A pie, primero se rompe el escudo de la princesa
+func _recibir_golpe() -> void:
+	if _muerto or _inmune > 0.0:
+		return
+	if escoba:
+		escoba.recibir_golpe()
+	elif escudo:
+		escudo.romper()
+		escudo = null
+		Mando.vibrar(0.4, 0.25)
+		hacer_inmune(tiempo_inmune)
+	else:
+		_morir()
+
+
+func hacer_inmune(segundos: float) -> void:
+	_inmune = maxf(_inmune, segundos)
+
+
+# Parpadea mientras dura. Si al terminar sigue tocando algo que hace dano, lo recibe
+func _gastar_inmunidad(delta: float) -> void:
+	if _inmune <= 0.0:
+		return
+	_inmune = maxf(_inmune - delta, 0.0)
+	animacion.self_modulate.a = 0.35 if _inmune > 0.0 and int(_inmune * 12.0) % 2 == 1 else 1.0
+	if _inmune <= 0.0 and area_2d.has_overlapping_bodies():
+		_recibir_golpe()
+
+
+# Solo puede llevar un escudo a la vez
+func cubrir(nuevo: Node2D) -> void:
+	if escudo:
+		nuevo.free()
+		return
+	escudo = nuevo
+	add_child(escudo)
+
+
+# Se pone lo que compro en la tienda y todavia no gasta
+func equipar() -> void:
+	if ControladorGlobal.tiene(&"escudo") and not escudo:
+		cubrir(ESCUDO.instantiate())
+		escudo.comprado = true
+
+
+# La tienda no le vende lo que no puede llevar dos veces
+func ya_lleva(clave: StringName) -> bool:
+	return clave == &"escudo" and escudo != null or clave == &"pluma" and pluma.la_lleva()
+
+
+# La llama la bruja. Mientras vuelan ocupa el lugar de los dos, y el dibujo lo pone ella
+func subir_a_escoba(bruja: Node2D, lugar: Vector2, cajas: Array[Rect2]) -> void:
+	escoba = bruja
+	_en_hielo = false
+	global_position = lugar
+	velocity = Vector2.ZERO
+	_altura_lanzado = 0.0
+	animacion.speed_scale = bruja.rapidez_ataque
+	animacion.hide()
+	z_index += 1 # Para que la llama del baston se vea delante de la bruja
+	set_collision_mask_value(CAPA_LOMO, false)
+	ocupar(cajas)
+
+
+# Lo que ocupan los dos en esa pose: una caja para el mago, otra para la bruja y otra para el palo
+func ocupar(cajas: Array[Rect2]) -> void:
+	while _formas_escoba.size() < (cajas.size() - 1) * _formas.size():
+		var nueva := CollisionShape2D.new()
+		_formas[_formas_escoba.size() % _formas.size()].add_sibling(nueva)
+		_formas_escoba.append(nueva)
+
+	var todas := _formas + _formas_escoba
+	for i in todas.size():
+		var caja := cajas[floori(float(i) / _formas.size())]
+		var cuerpo := RectangleShape2D.new()
+		cuerpo.size = caja.size
+		todas[i].shape = cuerpo
+		todas[i].position = caja.get_center()
+		todas[i].disabled = false
+
+
+# Al esquivar, solo le pueden pegar al palo. Con las paredes siguen chocando igual
+func exponer_solo_el_palo(solo: bool) -> void:
+	if escoba:
+		_formas[1].disabled = solo # El mago
+		_formas_escoba[1].disabled = solo # La bruja
+
+
+func bajar_de_escoba(lugar: Vector2, impulso: Vector2) -> void:
+	escoba = null
+	global_position = lugar
+	velocity = impulso
+	salto = false
+	_tiempo_salto = 0.0
+	_tiempo_orilla = 0.0
+	fuego.punta_volando = Vector2.INF
+	animacion.speed_scale = 1.0
+	animacion.show()
+	z_index -= 1
+	set_collision_mask_value(CAPA_LOMO, true)
+	for i in _formas.size():
+		_formas[i].shape = _cuerpos[i]
+		_formas[i].position = _lugares[i]
+		_formas[i].disabled = false
+	for forma in _formas_escoba:
+		forma.disabled = true
+	barra_reinicio.position = _lugar_barra
+	if escudo:
+		escudo.position = Vector2.ZERO
+
+
+# Si lleva la pluma de fenix, revive. Al reiniciar con la tecla no la usa
+func _morir(con_pluma: bool = true) -> void:
 	# Si dos peligros lo tocan a la vez solo muere una vez; si no, se crearian dos niveles
 	if _muerto:
 		return
 
 	print ("muerto")
+	if escoba:
+		escoba.soltar()
+	if escudo:
+		escudo.hide()
+	animacion.self_modulate = Color.WHITE
 	animacion.material = material_personaje_rojo
 	animacion.modulate = Color.WHITE
 	barra_reinicio.visible = false
 	_muerto = true
-	fuego.apagar()
+	Mando.vibrar(0.8, 0.4)
 	animacion.stop()
+	var revive: bool = con_pluma and pluma.la_lleva()
+	if revive:
+		pluma.caer()
+	else:
+		fuego.apagar()
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, not revive).timeout
+	if revive:
+		pluma.revivir()
+		return
 	personaje_muerto.emit()
 	
 	ControladorGlobal.sumar_muertes()
+
+
+# La llama la pluma de fenix, medio segundo despues de morir. Conserva el fuego que traia
+func renacer(lugar: Vector2, segundos: float) -> void:
+	_muerto = false
+	global_position = lugar
+	velocity = Vector2.ZERO
+	_atacando = false
+	_tiempo_recarga = 0.0
+	_tiempo_reinicio = 0.0
+	_reinicio_listo = false
+	_altura_lanzado = 0.0
+	_tiempo_salto = 0.0
+	_tiempo_orilla = 0.0
+	salto = false
+	_en_hielo = false
+	animacion.material = null
+	animacion.play("idle")
+	hacer_inmune(segundos)
+	Mando.vibrar(0.5, 0.6)

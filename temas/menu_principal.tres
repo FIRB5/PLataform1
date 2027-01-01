@@ -1,4 +1,59 @@
-[gd_resource type="Theme" format=3 uid="uid://e5n8rghqg0n4"]
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://e5n8rghqg0n4"]
+
+[ext_resource type="Texture2D" uid="uid://b4t42q2h6d4jm" path="res://sprites/Menu/boton.png" id="boton"]
+[ext_resource type="Texture2D" uid="uid://lbtyvg3b00o8" path="res://sprites/Menu/boton_elegido.png" id="elegido"]
+[ext_resource type="FontFile" uid="uid://dyv35hl3kxk7w" path="res://temas/letra_pixel.fnt" id="letra"]
+[ext_resource type="Texture2D" uid="uid://byjskt8b1g0x3" path="res://sprites/Menu/boton_presionado.png" id="presionado"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("boton")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="foco"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("elegido")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="apretado"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("presionado")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
 
 [resource]
-Button/font_sizes/font_size = 80
+default_font = ExtResource("letra")
+default_font_size = 10
+Button/colors/font_color = Color(0.675, 0.627, 0.722, 1)
+Button/colors/font_disabled_color = Color(0.35, 0.32, 0.42, 1)
+Button/colors/font_focus_color = Color(0.941, 0.91, 0.863, 1)
+Button/colors/font_hover_color = Color(0.941, 0.91, 0.863, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.925, 0.667, 1)
+Button/colors/font_pressed_color = Color(1, 0.925, 0.667, 1)
+Button/styles/disabled = SubResource("normal")
+Button/styles/focus = SubResource("foco")
+Button/styles/hover = SubResource("normal")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("apretado")
+Label/colors/font_color = Color(0.941, 0.91, 0.863, 1)
+Label/colors/font_shadow_color = Color(0.04, 0.004, 0.016, 1)
+Label/constants/line_spacing = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1

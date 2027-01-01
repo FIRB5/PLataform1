@@ -156,8 +156,8 @@ func _buscar_jugador() -> Node2D:
 	if visto:
 		return visto
 
-	for jugador: Node2D in get_tree().get_nodes_in_group("personajes"):
-		if not jugador._muerto and _apuntar_arriba(jugador):
+	for jugador: Node2D in _victimas():
+		if _apuntar_arriba(jugador):
 			_ataca_arriba = true
 			return jugador
 	return null

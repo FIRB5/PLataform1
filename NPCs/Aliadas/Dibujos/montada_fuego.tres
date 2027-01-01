@@ -1,0 +1,425 @@
+[gd_resource type="SpriteFrames" load_steps=55 format=3 uid="uid://csjx86431u7j3"]
+
+[ext_resource type="Texture2D" uid="uid://cmkjoh8hnoceh" path="res://sprites/Aliadas/bruja_fuego_colgado (40x60).png" id="hoja0"]
+[ext_resource type="Texture2D" uid="uid://dk8hi7jlbs5fu" path="res://sprites/Aliadas/bruja_fuego_espalda (40x60).png" id="hoja1"]
+[ext_resource type="Texture2D" uid="uid://wxxs6f4j7c2d" path="res://sprites/Aliadas/bruja_fuego_gorro (40x60).png" id="hoja2"]
+
+[sub_resource type="AtlasTexture" id="hoja0_9"]
+atlas = ExtResource("hoja0")
+region = Rect2(360, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_10"]
+atlas = ExtResource("hoja0")
+region = Rect2(400, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_11"]
+atlas = ExtResource("hoja0")
+region = Rect2(440, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_6"]
+atlas = ExtResource("hoja0")
+region = Rect2(240, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_7"]
+atlas = ExtResource("hoja0")
+region = Rect2(280, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_8"]
+atlas = ExtResource("hoja0")
+region = Rect2(320, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_12"]
+atlas = ExtResource("hoja0")
+region = Rect2(480, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_13"]
+atlas = ExtResource("hoja0")
+region = Rect2(520, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_14"]
+atlas = ExtResource("hoja0")
+region = Rect2(560, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_15"]
+atlas = ExtResource("hoja0")
+region = Rect2(600, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_16"]
+atlas = ExtResource("hoja0")
+region = Rect2(640, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_0"]
+atlas = ExtResource("hoja0")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_1"]
+atlas = ExtResource("hoja0")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_2"]
+atlas = ExtResource("hoja0")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_3"]
+atlas = ExtResource("hoja0")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_4"]
+atlas = ExtResource("hoja0")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja0_5"]
+atlas = ExtResource("hoja0")
+region = Rect2(200, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_9"]
+atlas = ExtResource("hoja1")
+region = Rect2(360, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_10"]
+atlas = ExtResource("hoja1")
+region = Rect2(400, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_11"]
+atlas = ExtResource("hoja1")
+region = Rect2(440, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_6"]
+atlas = ExtResource("hoja1")
+region = Rect2(240, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_7"]
+atlas = ExtResource("hoja1")
+region = Rect2(280, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_8"]
+atlas = ExtResource("hoja1")
+region = Rect2(320, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_12"]
+atlas = ExtResource("hoja1")
+region = Rect2(480, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_13"]
+atlas = ExtResource("hoja1")
+region = Rect2(520, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_14"]
+atlas = ExtResource("hoja1")
+region = Rect2(560, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_15"]
+atlas = ExtResource("hoja1")
+region = Rect2(600, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_16"]
+atlas = ExtResource("hoja1")
+region = Rect2(640, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_0"]
+atlas = ExtResource("hoja1")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_1"]
+atlas = ExtResource("hoja1")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_2"]
+atlas = ExtResource("hoja1")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_3"]
+atlas = ExtResource("hoja1")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_4"]
+atlas = ExtResource("hoja1")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja1_5"]
+atlas = ExtResource("hoja1")
+region = Rect2(200, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_9"]
+atlas = ExtResource("hoja2")
+region = Rect2(360, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_10"]
+atlas = ExtResource("hoja2")
+region = Rect2(400, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_11"]
+atlas = ExtResource("hoja2")
+region = Rect2(440, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_6"]
+atlas = ExtResource("hoja2")
+region = Rect2(240, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_7"]
+atlas = ExtResource("hoja2")
+region = Rect2(280, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_8"]
+atlas = ExtResource("hoja2")
+region = Rect2(320, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_12"]
+atlas = ExtResource("hoja2")
+region = Rect2(480, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_13"]
+atlas = ExtResource("hoja2")
+region = Rect2(520, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_14"]
+atlas = ExtResource("hoja2")
+region = Rect2(560, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_15"]
+atlas = ExtResource("hoja2")
+region = Rect2(600, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_16"]
+atlas = ExtResource("hoja2")
+region = Rect2(640, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_0"]
+atlas = ExtResource("hoja2")
+region = Rect2(0, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_1"]
+atlas = ExtResource("hoja2")
+region = Rect2(40, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_2"]
+atlas = ExtResource("hoja2")
+region = Rect2(80, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_3"]
+atlas = ExtResource("hoja2")
+region = Rect2(120, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_4"]
+atlas = ExtResource("hoja2")
+region = Rect2(160, 0, 40, 60)
+
+[sub_resource type="AtlasTexture" id="hoja2_5"]
+atlas = ExtResource("hoja2")
+region = Rect2(200, 0, 40, 60)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_11")
+}],
+"loop": false,
+"name": &"colgado_ataque_azul",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_8")
+}],
+"loop": false,
+"name": &"colgado_ataque_rojo",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_16")
+}],
+"loop": false,
+"name": &"colgado_golpe",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja0_5")
+}],
+"loop": true,
+"name": &"colgado_vuelo",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_11")
+}],
+"loop": false,
+"name": &"espalda_ataque_azul",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_8")
+}],
+"loop": false,
+"name": &"espalda_ataque_rojo",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_16")
+}],
+"loop": false,
+"name": &"espalda_golpe",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja1_5")
+}],
+"loop": true,
+"name": &"espalda_vuelo",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja2_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_11")
+}],
+"loop": false,
+"name": &"gorro_ataque_azul",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_8")
+}],
+"loop": false,
+"name": &"gorro_ataque_rojo",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja2_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_16")
+}],
+"loop": false,
+"name": &"gorro_golpe",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hoja2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hoja2_5")
+}],
+"loop": true,
+"name": &"gorro_vuelo",
+"speed": 10.0
+}]

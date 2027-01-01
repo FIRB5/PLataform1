@@ -1,12 +1,73 @@
-[gd_scene load_steps=9 format=3 uid="uid://cqirgumis44tu"]
+[gd_scene load_steps=32 format=3 uid="uid://cqirgumis44tu"]
 
-[ext_resource type="Theme" uid="uid://e5n8rghqg0n4" path="res://temas/menu_principal.tres" id="1_26glo"]
-[ext_resource type="PackedScene" uid="uid://d0fawldg0kq7v" path="res://escenas/controlador_partida.tscn" id="1_nngpg"]
-[ext_resource type="Script" uid="uid://c1vx286uaacuq" path="res://escenas/Menu_Principal/boton_jugar.gd" id="2_hrd1x"]
-[ext_resource type="PackedScene" uid="uid://dtwgv6mmdfuf" path="res://escenas/escena_Principal/escena_principal.tscn" id="3_t3p4p"]
-[ext_resource type="Script" uid="uid://caojgvfahybgi" path="res://escenas/Menu_Principal/boton_salir.gd" id="3_ubr5i"]
-[ext_resource type="Script" uid="uid://dk4csg6a6o3g4" path="res://escenas/Menu_Principal/botoncargar.gd" id="5_skn2h"]
-[ext_resource type="Script" uid="uid://bg4bawad3d2vm" path="res://escenas/Menu_Principal/selector_niveles.gd" id="7_niveles"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/dibujo_animado.gd" id="animado"]
+[ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="antorcha"]
+[ext_resource type="Texture2D" uid="uid://bll7fmua4mhl0" path="res://sprites/bola_fuego.png" id="bola"]
+[ext_resource type="Texture2D" uid="uid://b4t42q2h6d4jm" path="res://sprites/Menu/boton.png" id="boton"]
+[ext_resource type="SpriteFrames" uid="uid://csjx86431u7j3" path="res://NPCs/Aliadas/Dibujos/montada_fuego.tres" id="bruja"]
+[ext_resource type="Script" uid="uid://dk4csg6a6o3g4" path="res://escenas/Menu_Principal/botoncargar.gd" id="cargar"]
+[ext_resource type="Script" uid="uid://d00a08wi5sid1" path="res://escenas/Menu_Principal/controles.gd" id="controles"]
+[ext_resource type="Texture2D" uid="uid://lbtyvg3b00o8" path="res://sprites/Menu/boton_elegido.png" id="elegido"]
+[ext_resource type="Texture2D" uid="uid://c6gminn8m3gww" path="res://sprites/Menu/fondo.png" id="fondo"]
+[ext_resource type="Shader" path="res://escenas/Menu_Principal/letras_de_fuego.gdshader" id="fuego"]
+[ext_resource type="Script" uid="uid://c1vx286uaacuq" path="res://escenas/Menu_Principal/boton_jugar.gd" id="jugar"]
+[ext_resource type="Texture2D" uid="uid://dpn0jvmbho14u" path="res://sprites/Antorchas/baston_rojo (11x13).png" id="llama"]
+[ext_resource type="SpriteFrames" uid="uid://4rcxkd4c22tg" path="res://escenas/Persoonaje/Sprite_frames_personsaje.tres" id="mago"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/mago_menu.gd" id="mago_menu"]
+[ext_resource type="Script" uid="uid://dh6alieav2gnm" path="res://escenas/Menu_Principal/menu_principal.gd" id="menu"]
+[ext_resource type="Script" uid="uid://bg4bawad3d2vm" path="res://escenas/Menu_Principal/selector_niveles.gd" id="niveles"]
+[ext_resource type="PackedScene" uid="uid://d0fawldg0kq7v" path="res://escenas/controlador_partida.tscn" id="partida"]
+[ext_resource type="Script" path="res://escenas/Menu_Principal/partida_de_fondo.gd" id="partida_fondo"]
+[ext_resource type="Texture2D" uid="uid://byjskt8b1g0x3" path="res://sprites/Menu/boton_presionado.png" id="presionado"]
+[ext_resource type="PackedScene" uid="uid://dtwgv6mmdfuf" path="res://escenas/escena_Principal/escena_principal.tscn" id="principal"]
+[ext_resource type="Script" uid="uid://caojgvfahybgi" path="res://escenas/Menu_Principal/boton_salir.gd" id="salir"]
+[ext_resource type="AudioStream" uid="uid://c5cpaljlw4fy" path="res://sonidos/menu_aceptar.wav" id="s_aceptar"]
+[ext_resource type="AudioStream" uid="uid://b7reskacl73si" path="res://sonidos/menu_mover.wav" id="s_mover"]
+[ext_resource type="AudioStream" uid="uid://2ebdaundw05b" path="res://sonidos/menu_volver.wav" id="s_volver"]
+[ext_resource type="Theme" uid="uid://e5n8rghqg0n4" path="res://temas/menu_principal.tres" id="tema"]
+
+[sub_resource type="ShaderMaterial" id="titulo"]
+shader = ExtResource("fuego")
+shader_parameter/alto = 28.0
+shader_parameter/desde = 12.0
+
+[sub_resource type="StyleBoxTexture" id="alto_normal"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 14.0
+texture = ExtResource("boton")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="alto_apretado"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 14.0
+texture = ExtResource("presionado")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="alto_foco"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 14.0
+texture = ExtResource("elegido")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="ShaderMaterial" id="letrero"]
+shader = ExtResource("fuego")
+shader_parameter/alto = 14.0
+shader_parameter/desde = 6.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_26glo"]
 particle_flag_disable_z = true
@@ -31,91 +92,368 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("tema")
+script = ExtResource("menu")
 
-[node name="ControladorPartida" parent="." instance=ExtResource("1_nngpg")]
+[node name="ControladorPartida" parent="." instance=ExtResource("partida")]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
+[node name="Lienzo" type="Control" parent="."]
+clip_contents = true
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+scale = Vector2(3, 3)
+mouse_filter = 2
 
-[node name="Jugar" type="Button" parent="VBoxContainer"]
-light_mask = 2
-visibility_layer = 2
-layout_mode = 2
-theme = ExtResource("1_26glo")
-text = "Jugar"
-script = ExtResource("2_hrd1x")
-escena_principal = ExtResource("3_t3p4p")
+[node name="Fondo" type="Sprite2D" parent="Lienzo"]
+z_index = -2
+texture = ExtResource("fondo")
+centered = false
 
-[node name="Cargar" type="Button" parent="VBoxContainer" node_paths=PackedStringArray("controladorpartida", "boton_jugar")]
-layout_mode = 2
-theme = ExtResource("1_26glo")
-text = "Cargar"
-script = ExtResource("5_skn2h")
-controladorpartida = NodePath("../../ControladorPartida")
-boton_jugar = NodePath("../Jugar")
+[node name="Partida" type="Node2D" parent="Lienzo"]
+script = ExtResource("partida_fondo")
 
-[node name="Niveles" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-theme = ExtResource("1_26glo")
-text = "Niveles"
+[node name="Portada" type="Control" parent="Lienzo"]
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
 
-[node name="Salir" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-theme = ExtResource("1_26glo")
-text = "Salir"
-script = ExtResource("3_ubr5i")
+[node name="Antorcha1" parent="Lienzo/Portada" instance=ExtResource("antorcha")]
+position = Vector2(74, 90)
 
-[node name="SelectorNiveles" type="VBoxContainer" parent="." node_paths=PackedStringArray("menu", "boton_niveles", "boton_jugar", "controladorpartida")]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 40
-script = ExtResource("7_niveles")
-menu = NodePath("../VBoxContainer")
-boton_niveles = NodePath("../VBoxContainer/Niveles")
-boton_jugar = NodePath("../VBoxContainer/Jugar")
-controladorpartida = NodePath("../ControladorPartida")
+[node name="Antorcha2" parent="Lienzo/Portada" instance=ExtResource("antorcha")]
+position = Vector2(310, 90)
 
-[node name="Titulo" type="Label" parent="SelectorNiveles"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 60
-text = "Elige un nivel"
+[node name="Titulo" type="Label" parent="Lienzo/Portada"]
+material = SubResource("titulo")
+layout_mode = 0
+offset_top = 10.0
+offset_right = 386.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.157, 0.04, 0.055, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 40
+text = "THE GAME"
 horizontal_alignment = 1
 
-[node name="Cuadricula" type="GridContainer" parent="SelectorNiveles"]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
-columns = 5
+[node name="Mago" type="AnimatedSprite2D" parent="Lienzo"]
+z_index = 1
+position = Vector2(92, 174)
+sprite_frames = ExtResource("mago")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+script = ExtResource("mago_menu")
 
-[node name="Volver" type="Button" parent="SelectorNiveles"]
+[node name="Llama" type="Sprite2D" parent="Lienzo/Mago"]
+position = Vector2(1.5, -12.5)
+texture = ExtResource("llama")
+hframes = 6
+vframes = 4
+script = ExtResource("animado")
+cuantos = 6
+
+[node name="Bruja" type="AnimatedSprite2D" parent="Lienzo"]
+visible = false
+position = Vector2(326, 168)
+sprite_frames = ExtResource("bruja")
+animation = &"espalda_vuelo"
+autoplay = "espalda_vuelo"
+flip_h = true
+
+[node name="Principal" type="Control" parent="Lienzo"]
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="Botones" type="VBoxContainer" parent="Lienzo/Principal"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 66.0
+offset_right = 254.0
+offset_bottom = 176.0
+theme_override_constants/separation = 4
+
+[node name="Cargar" type="Button" parent="Lienzo/Principal/Botones" node_paths=PackedStringArray("controladorpartida", "boton_jugar", "selector_niveles")]
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("1_26glo")
-text = "Volver"
+theme_override_styles/normal = SubResource("alto_normal")
+theme_override_styles/pressed = SubResource("alto_apretado")
+theme_override_styles/hover = SubResource("alto_normal")
+theme_override_styles/focus = SubResource("alto_foco")
+text = "CONTINUAR"
+script = ExtResource("cargar")
+controladorpartida = NodePath("../../../../ControladorPartida")
+boton_jugar = NodePath("../Jugar")
+selector_niveles = NodePath("../../../SelectorNiveles")
+
+[node name="Detalle" type="Label" parent="Lienzo/Principal/Botones/Cargar"]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 124.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "NIVEL 1 - 0 MUERTES"
+horizontal_alignment = 1
+
+[node name="Jugar" type="Button" parent="Lienzo/Principal/Botones"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+text = "NUEVA PARTIDA"
+script = ExtResource("jugar")
+escena_principal = ExtResource("principal")
+
+[node name="Niveles" type="Button" parent="Lienzo/Principal/Botones"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+text = "NIVELES"
+
+[node name="Controles" type="Button" parent="Lienzo/Principal/Botones"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+text = "CONTROLES"
+
+[node name="Salir" type="Button" parent="Lienzo/Principal/Botones"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+text = "SALIR"
+script = ExtResource("salir")
+
+[node name="SelectorNiveles" type="Control" parent="Lienzo" node_paths=PackedStringArray("boton_jugar", "controladorpartida")]
+visible = false
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+script = ExtResource("niveles")
+boton_jugar = NodePath("../Principal/Botones/Jugar")
+controladorpartida = NodePath("../../ControladorPartida")
+
+[node name="Titulo" type="Label" parent="Lienzo/SelectorNiveles"]
+material = SubResource("letrero")
+layout_mode = 0
+offset_top = 8.0
+offset_right = 385.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.157, 0.04, 0.055, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+text = "ELIGE UN NIVEL"
+horizontal_alignment = 1
+
+[node name="Pasillo" type="ScrollContainer" parent="Lienzo/SelectorNiveles"]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 384.0
+offset_bottom = 184.0
+follow_focus = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="Puertas" type="HBoxContainer" parent="Lienzo/SelectorNiveles/Pasillo"]
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 24
+
+[node name="Volver" type="Button" parent="Lienzo/SelectorNiveles"]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 187.0
+offset_right = 222.0
+offset_bottom = 204.0
+text = "VOLVER"
+
+[node name="Controles" type="Control" parent="Lienzo"]
+visible = false
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+script = ExtResource("controles")
+
+[node name="Titulo" type="Label" parent="Lienzo/Controles"]
+material = SubResource("letrero")
+layout_mode = 0
+offset_top = 5.0
+offset_right = 385.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.157, 0.04, 0.055, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+text = "CONTROLES"
+horizontal_alignment = 1
+
+[node name="TituloAPie" type="Label" parent="Lienzo/Controles"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 126.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "A PIE"
+
+[node name="TituloEnEscoba" type="Label" parent="Lienzo/Controles"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "EN LA ESCOBA"
+
+[node name="APie" type="GridContainer" parent="Lienzo/Controles"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 50.0
+offset_right = 186.0
+offset_bottom = 170.0
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="EnEscoba" type="GridContainer" parent="Lienzo/Controles"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 50.0
+offset_right = 360.0
+offset_bottom = 170.0
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="Volver" type="Button" parent="Lienzo/Controles"]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 187.0
+offset_right = 222.0
+offset_bottom = 204.0
+text = "VOLVER"
+
+[node name="Confirmar" type="Control" parent="Lienzo"]
+visible = false
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="Cuadro" type="Panel" parent="Lienzo/Confirmar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 72.0
+offset_right = 278.0
+offset_bottom = 158.0
+theme_override_styles/panel = SubResource("alto_normal")
+
+[node name="Pregunta" type="Label" parent="Lienzo/Confirmar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 81.0
+offset_right = 278.0
+offset_bottom = 92.0
+text = "¿EMPEZAR DE NUEVO?"
+horizontal_alignment = 1
+
+[node name="Aviso" type="Label" parent="Lienzo/Confirmar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 97.0
+offset_right = 278.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.675, 0.627, 0.722, 1)
+text = "SE BORRARÁ TU AVANCE:"
+horizontal_alignment = 1
+
+[node name="Detalle" type="Label" parent="Lienzo/Confirmar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 111.0
+offset_right = 278.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "NIVEL 1 - 0 MUERTES"
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="Lienzo/Confirmar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 132.0
+offset_right = 278.0
+offset_bottom = 149.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="No" type="Button" parent="Lienzo/Confirmar/Botones"]
+custom_minimum_size = Vector2(40, 17)
+layout_mode = 2
+text = "NO"
+
+[node name="Si" type="Button" parent="Lienzo/Confirmar/Botones"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+text = "SÍ, BORRAR"
+
+[node name="Bolas" type="Node2D" parent="Lienzo"]
+position = Vector2(192, 79)
+
+[node name="Izquierda" type="Sprite2D" parent="Lienzo/Bolas"]
+position = Vector2(-72, 0)
+texture = ExtResource("bola")
+flip_h = true
+hframes = 6
+script = ExtResource("animado")
+cuantos = 3
+
+[node name="Derecha" type="Sprite2D" parent="Lienzo/Bolas"]
+position = Vector2(72, 0)
+texture = ExtResource("bola")
+hframes = 6
+script = ExtResource("animado")
+cuantos = 3
+
+[node name="Pie" type="Label" parent="Lienzo"]
+layout_mode = 0
+offset_top = 203.0
+offset_right = 384.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0.588, 0.588, 0.804, 1)
+text = "FLECHAS: ELEGIR   ENTER: ACEPTAR"
+horizontal_alignment = 1
+
+[node name="Telon" type="ColorRect" parent="."]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SonidoMover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_mover")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SonidoAceptar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_aceptar")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SonidoVolver" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("s_volver")
+volume_db = -4.0
+bus = &"SFX"
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 1

@@ -1,15 +1,17 @@
 extends "res://NPCs/red_Pig/red_pig.gd"
 
 # Camina, salta y ataca de lado como el puerco rojo, pero sin escudo, y ademas:
-# - Al ver al mago lo persigue corriendo y saltando hasta 3 bloques. Lo deja ir si pasa unos segundos
-#   sin verlo
+# - Al ver al mago lo persigue corriendo y saltando hasta 3 bloques
+# - Si lo pierde de vista va al ultimo lugar donde lo vio y lo busca alrededor, primero hacia donde iba.
+#   Si no lo encuentra, lo deja ir
 # - Al pasar por donde puede revivir a otro enemigo se detiene y lo revive. Si lo golpean o lo
 #   congelan, se interrumpe. Donde y como revive cada uno esta en NPCs/Tumba/tumba.gd
 # - No agarra monedas
 
 @export var altura_vista: float = 64.0 # Pixeles hacia arriba y hacia abajo en los que lo ve. Son 4 bloques
 @export var velocidad_persecucion: float = 120.0 # El mago corre a 200
-@export var tiempo_sin_verlo: float = 3.0 # Segundos que lo sigue despues de perderlo de vista
+@export var tiempo_busqueda: float = 5.0 # Segundos que lo busca en el ultimo lugar donde lo vio
+@export var radio_busqueda: float = 48.0 # Pixeles que se aleja de ese lugar al buscarlo. Son 3 bloques
 @export_range(0.0, 1.0) var probabilidad_fantasma: float = 0.5 # Los demas puercos reviven como esqueletos
 
 const PUERCO = preload("res://NPCs/green_Pig/green_pig.gd")
@@ -24,9 +26,18 @@ const DESCANSO_REVIVIR = 1.0 # Tras interrumpirlo, segundos antes de volver a in
 const MISMA_COLUMNA = 4.0
 const MEJORA_MINIMA = 8.0 # Solo salta si queda al menos esto mas cerca de la altura del mago
 const TIEMPO_ENTRE_INTENTOS = 0.2
+const TIEMPO_PARA_LLEGAR = 4.0 # Si no logra llegar al ultimo lugar, lo busca donde se haya quedado
+const PAUSA_BUSQUEDA = 0.4 # Segundos que se detiene a mirar antes de cambiar de lado
 
 var _perseguido: Node2D
-var _tiempo_sin_ver: float = 0.0
+var _a_la_vista: bool = false
+var _ultimo_lugar: Vector2 # Los pies del mago la ultima vez que lo vio
+var _ultimo_en_aire: bool = false
+var _ultimo_rumbo: int = 0 # Hacia donde iba: -1 izquierda, 1 derecha
+var _buscando: bool = false # Ya llego y lo busca alrededor
+var _tiempo_busqueda: float = 0.0 # Desde que lo perdio de vista, y otra vez desde que llego
+var _pausa: float = 0.0
+var _lado_busqueda: int = 0
 var _velocidad_paseo: float
 var _tumba: Node2D # La que esta reviviendo
 var _luz: Node2D
@@ -43,6 +54,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_descanso = maxf(_descanso - delta, 0.0)
+	# Tambien mientras ataca, para saber por donde se fue
+	if _estado != Estado.MUERTO and not _esta_congelado() and not _tumba:
+		_actualizar_persecucion()
 	super(delta)
 
 func _caminar() -> void:
@@ -50,39 +64,51 @@ func _caminar() -> void:
 		_seguir_reviviendo()
 		return
 
-	_actualizar_persecucion()
 	if is_on_floor():
-		var ataca := _jugador_a_la_vista() and _puede_atacar(_perseguido)
+		var ataca := _a_la_vista and _puede_atacar(_perseguido)
 		if not ataca:
 			var tumba := _tumba_cercana()
 			if tumba:
 				_empezar_a_revivir(tumba)
 				return
-			if _perseguido and _perseguir():
+			if _perseguido and (_perseguir() if _a_la_vista else _buscar_al_perdido()):
 				return
 	super()
 
 # --- Persecucion ---
 
 func _actualizar_persecucion() -> void:
+	# Si perseguia a una aliada que ya desaparecio
+	if not is_instance_valid(_perseguido):
+		_perseguido = null
 	var visto := _buscar_jugador()
 	if visto:
-		if not _perseguido:
+		# Tambien se sorprende si lo encuentra mientras lo buscaba
+		if not _perseguido or _buscando:
 			_avisar(&"alerta")
 			sonido_alerta.play()
 		_perseguido = visto
-		_tiempo_sin_ver = 0.0
+		_buscando = false
+		_recordar_lugar()
+	elif _perseguido and _perseguido._muerto:
+		_olvidar()
 	elif _perseguido:
-		_tiempo_sin_ver += get_physics_process_delta_time()
-		if _perseguido._muerto:
-			_perseguido = null
-		elif _tiempo_sin_ver >= tiempo_sin_verlo:
-			_perseguido = null
-			_avisar(&"perdido")
-	velocidad = velocidad_persecucion if _perseguido else _velocidad_paseo
+		if _a_la_vista:
+			_perder_de_vista()
+		# Cuenta tambien en el aire: si no, brincando sin alcanzarlo nunca se rendiria
+		_tiempo_busqueda += get_physics_process_delta_time()
+	_a_la_vista = visto != null
+	velocidad = velocidad_persecucion if _perseguido and not _buscando else _velocidad_paseo
 
-func _jugador_a_la_vista() -> bool:
-	return _perseguido != null and _tiempo_sin_ver == 0.0
+func _recordar_lugar() -> void:
+	var otro := _rectangulo(_perseguido.get_node("CollisionShape2D"))
+	_ultimo_lugar = Vector2(otro.get_center().x, otro.end.y)
+	_ultimo_en_aire = not _perseguido.is_on_floor()
+	_ultimo_rumbo = int(signf(_perseguido.velocity.x))
+
+func _olvidar() -> void:
+	_perseguido = null
+	_buscando = false
 
 func _avisar(nombre: StringName) -> void:
 	aviso.show()
@@ -90,22 +116,36 @@ func _avisar(nombre: StringName) -> void:
 
 # Devuelve si ya decidio que hacer. Si no, camina, ataca o salta la pared como el puerco rojo
 func _perseguir() -> bool:
-	var otro := _rectangulo(_perseguido.get_node("CollisionShape2D"))
-	var distancia := otro.get_center().x - cuerpo.global_position.x
-	var altura := _rectangulo(cuerpo).end.y - otro.end.y # Positiva si el mago esta mas arriba
+	if _saltar_al_ultimo_lugar():
+		return true
+	# Justo abajo de el y sin como subir: lo espera
+	if _altura_del_lugar() > BLOQUE / 2.0 and absf(_distancia_al_lugar()) <= MISMA_COLUMNA:
+		_quedarse_quieto()
+		return true
+	return false
+
+# Mientras lo ve, el ultimo lugar es donde esta. Se voltea hacia alla y salta si hace falta
+func _saltar_al_ultimo_lugar() -> bool:
+	var distancia := _distancia_al_lugar()
+	var altura := _altura_del_lugar()
 	if _tiempo_ignorar <= 0.0 and absf(distancia) > MISMA_COLUMNA:
 		_mirar(1 if distancia > 0.0 else -1)
 
 	# Con el mago mas arriba, o con un hueco enfrente que el mago ya cruzo
 	if altura > BLOQUE / 2.0 or (altura > -BLOQUE / 2.0 and _hay_hueco()):
-		if _saltar_hacia(altura):
-			return true
-	# Justo abajo de el y sin como subir: lo espera
-	if altura > BLOQUE / 2.0 and absf(distancia) <= MISMA_COLUMNA:
-		velocity.x = 0.0
-		_animar(&"pig_Idle")
-		return true
+		return _saltar_hacia(altura)
 	return false
+
+func _distancia_al_lugar() -> float:
+	return _ultimo_lugar.x - cuerpo.global_position.x
+
+# Positiva si el lugar esta mas arriba
+func _altura_del_lugar() -> float:
+	return _pies().y - _ultimo_lugar.y
+
+func _quedarse_quieto() -> void:
+	velocity.x = 0.0
+	_animar(&"pig_Idle")
 
 func _hay_hueco() -> bool:
 	var adelante := global_transform.translated(Vector2(_direccion * cuerpo.shape.size.x / 2.0, 0))
@@ -136,6 +176,95 @@ func _saltar_hacia(altura: float) -> bool:
 	velocity = salto
 	_animar(&"pig_Jump")
 	return true
+
+# --- Busqueda: ya no lo ve ---
+
+func _perder_de_vista() -> void:
+	_tiempo_busqueda = 0.0
+	_tiempo_ignorar = 0.0
+	# Si lo vio por ultima vez en el aire, va al suelo que tenia debajo
+	if _ultimo_en_aire:
+		var rayo := PhysicsRayQueryParameters2D.create(_ultimo_lugar - Vector2(0, 1), _ultimo_lugar + Vector2(0, BLOQUE * 16.0), collision_mask, [get_rid()])
+		var suelo := get_world_2d().direct_space_state.intersect_ray(rayo)
+		if suelo:
+			_ultimo_lugar.y = suelo.position.y
+
+# Igual que _perseguir: devuelve si ya decidio que hacer
+func _buscar_al_perdido() -> bool:
+	return _buscar_alrededor() if _buscando else _ir_al_ultimo_lugar()
+
+func _ir_al_ultimo_lugar() -> bool:
+	if _tiempo_busqueda >= TIEMPO_PARA_LLEGAR:
+		_buscar_aqui()
+		return true
+	var podia_saltar := _tiempo_sin_saltar <= 0.0
+	if _saltar_al_ultimo_lugar():
+		return true
+	if _pared_alta():
+		_buscar_aqui()
+		return true
+	if absf(_distancia_al_lugar()) <= MISMA_COLUMNA:
+		# Si el lugar esta mas arriba, antes de rendirse intenta saltar desde aqui
+		if podia_saltar or _altura_del_lugar() <= BLOQUE / 2.0:
+			_empezar_a_buscar()
+		else:
+			_quedarse_quieto()
+		return true
+	# Otro puerco le estorba: espera a que se quite
+	if _bloqueado(_direccion) and _altura_salto(_direccion) <= 0.0:
+		_quedarse_quieto()
+		return true
+	return false
+
+# No pudo llegar: lo busca donde se quedo
+func _buscar_aqui() -> void:
+	_ultimo_lugar = _pies()
+	_empezar_a_buscar()
+
+func _empezar_a_buscar() -> void:
+	_buscando = true
+	_tiempo_busqueda = 0.0
+	_pausa = PAUSA_BUSQUEDA
+	_lado_busqueda = _ultimo_rumbo if _ultimo_rumbo != 0 else _direccion
+	_quedarse_quieto()
+	_avisar(&"perdido")
+
+# Va y viene alrededor del lugar, deteniendose a mirar en cada extremo
+func _buscar_alrededor() -> bool:
+	if _tiempo_busqueda >= tiempo_busqueda:
+		_olvidar()
+		return false
+
+	if _pausa > 0.0:
+		_pausa -= get_physics_process_delta_time()
+		_quedarse_quieto()
+		if _pausa <= 0.0:
+			_mirar(_lado_busqueda)
+		return true
+
+	var alejado := -_distancia_al_lugar() * _direccion
+	var estorbo := _bloqueado(_direccion) and _altura_salto(_direccion) <= 0.0
+	# En los bordes se da la vuelta, a menos que el lugar este mas abajo
+	var borde := _hay_borde() and _altura_del_lugar() > -BLOQUE / 2.0
+	if alejado < radio_busqueda and not estorbo and not borde:
+		return false
+
+	_pausa = PAUSA_BUSQUEDA
+	_lado_busqueda = -_direccion
+	_quedarse_quieto()
+	return true
+
+# Una pared que no puede saltar. Otro puerco no cuenta, porque se mueve
+func _pared_alta() -> bool:
+	var choque := KinematicCollision2D.new()
+	if not test_move(global_transform, Vector2(_direccion, 0), choque) or choque.get_collider() is CharacterBody2D:
+		return false
+	return _altura_salto(_direccion) <= 0.0
+
+# Con un paso mas ya no tendria suelo enfrente
+func _hay_borde() -> bool:
+	var adelante := global_transform.translated(Vector2(_direccion * _rectangulo(cuerpo).size.x, 0))
+	return not test_move(adelante, Vector2(0, BLOQUE))
 
 # Lo ve a los dos lados, aunque solo le asome la cabeza por la orilla de una pared
 func _ve_a(jugador: Node2D) -> bool:

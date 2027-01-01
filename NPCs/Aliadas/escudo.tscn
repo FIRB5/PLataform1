@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://NPCs/Aliadas/escudo.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://NPCs/Aliadas/Dibujos/escudo.tres" id="dibujo"]
+[ext_resource type="AudioStream" path="res://sonidos/escudo_aparece.wav" id="aparece"]
+[ext_resource type="AudioStream" path="res://sonidos/escudo_roto.wav" id="roto"]
+
+[node name="Escudo" type="AnimatedSprite2D"]
+z_index = 1
+texture_filter = 1
+sprite_frames = ExtResource("dibujo")
+animation = &"aparece"
+script = ExtResource("script")
+
+[node name="SonidoAparece" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("aparece")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="SonidoRoto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("roto")
+volume_db = -3.0
+bus = &"SFX"

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Menu_Principal/puerta.gd" id="script"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/puerta.png" id="puerta"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/puerta_elegida.png" id="elegida"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/puerta_cerrada.png" id="cerrada"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/moneda.png" id="moneda"]
+[ext_resource type="Texture2D" path="res://sprites/Menu/candado.png" id="candado"]
+[ext_resource type="Shader" path="res://escenas/Menu_Principal/letras_de_fuego.gdshader" id="fuego"]
+[ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="antorcha"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("puerta")
+
+[sub_resource type="StyleBoxTexture" id="foco"]
+texture = ExtResource("elegida")
+
+[sub_resource type="StyleBoxTexture" id="apagada"]
+texture = ExtResource("cerrada")
+
+[sub_resource type="ShaderMaterial" id="numero"]
+shader = ExtResource("fuego")
+shader_parameter/alto = 21.0
+shader_parameter/desde = 9.0
+
+[node name="Puerta" type="Button"]
+custom_minimum_size = Vector2(44, 76)
+size_flags_vertical = 8
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("normal")
+theme_override_styles/pressed = SubResource("foco")
+theme_override_styles/focus = SubResource("foco")
+theme_override_styles/disabled = SubResource("apagada")
+script = ExtResource("script")
+
+[node name="Antorcha" parent="." instance=ExtResource("antorcha")]
+position = Vector2(22, -8)
+
+[node name="Numero" type="Label" parent="."]
+material = SubResource("numero")
+layout_mode = 0
+offset_left = 1.0
+offset_top = 6.0
+offset_right = 45.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.157, 0.04, 0.055, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+
+[node name="Monedas" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 44.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Dibujo" type="TextureRect" parent="Monedas"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("moneda")
+
+[node name="Cuantas" type="Label" parent="Monedas"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.808, 0.431, 1)
+text = "5"
+
+[node name="Candado" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(22, 52)
+texture = ExtResource("candado")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://escenas/Tienda/articulo.gd" id="articulo"]
+[ext_resource type="Texture2D" path="res://sprites/Tienda/Alforja (18x18).png" id="icono"]
+
+[resource]
+script = ExtResource("articulo")
+clave = &"alforja"
+nombre = "ALFORJA"
+clase = "EQUIPO"
+precio = 5
+para_siempre = true
+detalle = "AL MORIR PIERDES 1 MONEDA DEL TOTAL, NO TODAS.
+NO CUIDA LAS QUE TOMASTE EN ESTE NIVEL."
+gracias = "LA ALFORJA YA CUIDA TU TOTAL"
+icono = ExtResource("icono")

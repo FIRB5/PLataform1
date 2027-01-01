@@ -1,7 +1,6 @@
-[gd_scene load_steps=11 format=4 uid="uid://g3l57u7ow3io"]
+[gd_scene load_steps=23 format=4 uid="uid://g3l57u7ow3io"]
 
 [ext_resource type="PackedScene" uid="uid://d1u37nludd80k" path="res://escenas/Bordes/bordes.tscn" id="1_dgnvb"]
-[ext_resource type="PackedScene" path="res://NPCs/skeleton_Pig/skeleton_pig.tscn" id="2_bonke"]
 [ext_resource type="PackedScene" path="res://escenas/Antorcha/antorcha.tscn" id="3_krp3p"]
 [ext_resource type="PackedScene" uid="uid://qtmc6wnl3yya" path="res://escenas/ContenedorMonedas/contenedor_monedas.tscn" id="4_kj2mv"]
 [ext_resource type="PackedScene" uid="uid://bganb4wny4r6r" path="res://escenas/Persoonaje/personaje.tscn" id="5_8mh5u"]
@@ -10,24 +9,40 @@
 [ext_resource type="PackedScene" path="res://NPCs/fire_Boar/fire_boar.tscn" id="8_5ceke"]
 [ext_resource type="PackedScene" path="res://NPCs/brown_Pig/brown_pig.tscn" id="9_65ew8"]
 [ext_resource type="PackedScene" path="res://NPCs/mini_Bat/mini_bat.tscn" id="10_5ceke"]
+[ext_resource type="PackedScene" uid="uid://dpyov4auooehq" path="res://NPCs/pigger_Arrow/pigger_arrow.tscn" id="10_65ew8"]
+[ext_resource type="PackedScene" path="res://NPCs/Aliadas/bruja_fuego.tscn" id="11_88o6a"]
+[ext_resource type="PackedScene" path="res://NPCs/Aliadas/princesa.tscn" id="12_ucckg"]
+[ext_resource type="PackedScene" uid="uid://ccc7oyrldeiul" path="res://escenas/plataforma/rigid_body_2d.tscn" id="13_4q03i"]
+[ext_resource type="PackedScene" uid="uid://b8unbx21xi23q" path="res://escenas/Moneda/moneda.tscn" id="14_t207y"]
+[ext_resource type="PackedScene" uid="uid://w7v1a5fhhyfm" path="res://escenas/Trampa/trampa.tscn" id="15_u35n2"]
+[ext_resource type="PackedScene" path="res://escenas/Bloques/caja_de_madera.tscn" id="16_nyyai"]
+[ext_resource type="PackedScene" path="res://escenas/Bloques/hielo_con_moneda.tscn" id="17_8oldf"]
+[ext_resource type="PackedScene" path="res://escenas/Bloques/ladrillo_agrietado.tscn" id="18_3cvr1"]
+[ext_resource type="PackedScene" uid="uid://c2kqj3m6m0077" path="res://escenas/Trampa/trampa2.tscn" id="19_8rfvf"]
+[ext_resource type="PackedScene" path="res://NPCs/Aliadas/bruja_hielo_escoba.tscn" id="20_ufy23"]
+[ext_resource type="PackedScene" path="res://NPCs/Aliadas/bruja_hielo.tscn" id="21_uvf8a"]
+[ext_resource type="PackedScene" path="res://escenas/Bloques/reja.tscn" id="22_ucckg"]
 
 [node name="Nivel_5" type="Node2D"]
 
 [node name="Bordes" parent="." instance=ExtResource("1_dgnvb")]
-tile_map_data = PackedByteArray("AAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAADz/wAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAPj/AAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAAAAAAAAADz/wMAAAAAAAAAAADz/wQAAAAAAAAAAADz/wUAAAAAAAAAAADz/wYAAAAAAAAAAADz/wcAAAAAAAAAAADz/wgAAAAAAAAAAAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD4/wgAAAAAAAAAAAD5/wgAAAAAAAAAAAD6/wgAAAAAAAAAAAD7/wgAAAAAAAAAAAD8/wgAAAAAAAAAAAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAABAPj/AAAAAAAAAAACAPj/AAAAAAAAAAADAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAHAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAAJAPj/AAAAAAAAAAAKAPj/AAAAAAAAAAALAPj/AAAAAAAAAAAMAPj/AAAAAAAAAAANAPj/AAAAAAAAAAANAPn/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAANAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAADz////AAAAAAAAAADz//7/AAAAAAAAAADz//3/AAAAAAAAAADz//z/AAAAAAAAAADz//v/AAAAAAAAAADz//r/AAAAAAAAAADz//n/AAAAAAAAAADz//j/AAAAAAAAAAD0//j/AAAAAAAAAAD1//j/AAAAAAAAAAD2//j/AAAAAAAAAAD3//j/AAAAAAAAAAD4//j/AAAAAAAAAAD5//j/AAAAAAAAAAD6//j/AAAAAAAAAAD7//j/AAAAAAAAAAD8//j/AAAAAAAAAAD9//j/AAAAAAAAAAD+//j/AAAAAAAAAAD///j/AAAAAAAAAAD0/wQAAAAAAAAAAAD1/wQAAAAAAAAAAAD2/wQAAAAAAAAAAAD3/wQAAAAAAAAAAAD4/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD9/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAKAPv/AAAAAAAAAAALAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAFAPz/AAAAAAAAAAADAPz/AAAAAAAAAAACAPz/AAAAAAAAAAD4//3/AAAAAAAAAAD5//3/AAAAAAAAAAD6//3/AAAAAAAAAAD7//3/AAAAAAAAAAD0//v/AAAAAAAAAAD1//v/AAAAAAAAAAD2//v/AAAAAAAAAAA=")
 
-[node name="SkeletonPig" parent="." instance=ExtResource("2_bonke")]
-position = Vector2(-16, 112)
-empieza_tirado = true
+[node name="Nivel" parent="." instance=ExtResource("1_dgnvb")]
+tile_map_data = PackedByteArray("AAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAADz/wAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAPj/AAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAAAAAAAAADz/wMAAAAAAAAAAADz/wQAAAAAAAAAAADz/wUAAAAAAAAAAADz/wYAAAAAAAAAAADz/wcAAAAAAAAAAADz/wgAAAAAAAAAAAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD4/wgAAAAAAAAAAAD5/wgAAAAAAAAAAAD6/wgAAAAAAAAAAAD7/wgAAAAAAAAAAAD8/wgAAAAAAAAAAAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAABAPj/AAAAAAAAAAACAPj/AAAAAAAAAAADAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAHAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAAJAPj/AAAAAAAAAAAKAPj/AAAAAAAAAAALAPj/AAAAAAAAAAAMAPj/AAAAAAAAAAANAPj/AAAAAAAAAAANAPn/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAANAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAADz////AAAAAAAAAADz//7/AAAAAAAAAADz//3/AAAAAAAAAADz//z/AAAAAAAAAADz//v/AAAAAAAAAADz//r/AAAAAAAAAADz//n/AAAAAAAAAADz//j/AAAAAAAAAAD0//j/AAAAAAAAAAD1//j/AAAAAAAAAAD2//j/AAAAAAAAAAD3//j/AAAAAAAAAAD4//j/AAAAAAAAAAD5//j/AAAAAAAAAAD6//j/AAAAAAAAAAD7//j/AAAAAAAAAAD8//j/AAAAAAAAAAD9//j/AAAAAAAAAAD+//j/AAAAAAAAAAD///j/AAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAMAAAABAAEAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAKAPv/AAAAAAAAAAALAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAFAPz/AAAAAAAAAAADAPz/AAAAAAAAAAACAPz/AAAAAAAAAAD4//3/AAAAAAAAAAD5//3/AAAAAAAAAAD0//v/AAAAAAAAAAD1//v/AAAAAAAAAAD2//v/AAAAAAAAAAD0/wQAAAAAAAIAAAD1/wQAAAAAAAIAAAD2/wQAAAAAAAIAAAD3/wQAAAAAAAIAAAD4/wQAAAAAAAIAAAD5/wQAAAAAAAIAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAADAAEAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD+/wMAAAAAAAIAAAAAAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAABAAYAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAIAAAADAAQAAAAAAAAAAAAGAAYAAAAAAAAAAAAEAAUAAAACAAAAAAAFAAQAAAAAAAAAAAAEAAQAAAACAAAAAAADAAUAAAACAAAAAAAGAAUAAAAAAAAAAAAFAAUAAAACAAAAAAAHAAYAAAAAAAIAAAAKAAAAAAACAAAAAAALAAAAAAACAAAAAAAJAAAAAAACAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAHAAEAAAABAAEAAAAHAAIAAAACAAIAAAD0/wMAAAAAAAEAAAD0/wIAAAAAAAEAAAD4//7/AAAAAAIAAAD5//7/AAADAAAAAAD6//3/AAAAAAIAAAD6/wUAAAADAAAAAAD7/wUAAAAAAAIAAAD0/wUAAAABAAIAAAD8/wUAAAAAAAAAAAD8/wYAAAADAAAAAAD9/wUAAAADAAAAAAA=")
+
+[node name="Fondo" parent="." instance=ExtResource("1_dgnvb")]
+visible = false
+z_index = -1
 
 [node name="Antorcha" parent="." instance=ExtResource("3_krp3p")]
 position = Vector2(-152, 128)
 scale = Vector2(0.5, 0.5)
+diseno = 1
 
 [node name="ContenedorMonedas" parent="." instance=ExtResource("4_kj2mv")]
 
 [node name="Personaje" parent="." instance=ExtResource("5_8mh5u")]
-position = Vector2(-176, 120)
+position = Vector2(-168, 120)
 
 [node name="VampireBat" parent="." instance=ExtResource("6_krp3p")]
 position = Vector2(64, 24)
@@ -38,6 +53,8 @@ zoom = Vector2(2.5, 2.5)
 
 [node name="WildBoar" parent="." instance=ExtResource("7_knfa0")]
 position = Vector2(120, -24)
+velocidad_embestida = 100.0
+velocidad = 25.0
 
 [node name="FireBoar" parent="." instance=ExtResource("8_5ceke")]
 position = Vector2(192, 112)
@@ -49,4 +66,107 @@ position = Vector2(184, -96)
 position = Vector2(64, -104)
 
 [node name="MiniBat" parent="." instance=ExtResource("10_5ceke")]
-position = Vector2(192, -48)
+position = Vector2(200, -56)
+
+[node name="pigger_Arrow2" parent="." instance=ExtResource("10_65ew8")]
+position = Vector2(120, -40)
+vida = 12
+velocidad = 10.0
+
+[node name="pigger_Arrow" parent="." instance=ExtResource("10_65ew8")]
+position = Vector2(-16, 112)
+vida = 12
+velocidad = 10.0
+
+[node name="BrujaFuego" parent="." instance=ExtResource("11_88o6a")]
+position = Vector2(72, 104)
+
+[node name="Princesa" parent="." instance=ExtResource("12_ucckg")]
+position = Vector2(184, 40)
+
+[node name="Platafor_Up_Down" parent="." instance=ExtResource("13_4q03i")]
+position = Vector2(-160, 16)
+
+[node name="Platafor_Up_Down2" parent="." instance=ExtResource("13_4q03i")]
+position = Vector2(-144, 16)
+
+[node name="Platafor_Up_Down2" parent="Platafor_Up_Down2" instance=ExtResource("13_4q03i")]
+position = Vector2(-8, 120)
+reaparecer = true
+
+[node name="Platafor_Up_Down3" parent="Platafor_Up_Down2" instance=ExtResource("13_4q03i")]
+position = Vector2(8, 120)
+velocidad = 50.0
+reaparecer = true
+
+[node name="Platafor_Up_Down4" parent="Platafor_Up_Down2" instance=ExtResource("13_4q03i")]
+position = Vector2(24, 120)
+velocidad = 60.0
+reaparecer = true
+
+[node name="Platafor_Up_Down6" parent="Platafor_Up_Down2" instance=ExtResource("13_4q03i")]
+position = Vector2(56, 120)
+reaparecer = true
+
+[node name="Platafor_Up_Down5" parent="Platafor_Up_Down2" instance=ExtResource("13_4q03i")]
+position = Vector2(40, 120)
+velocidad = 50.0
+reaparecer = true
+
+[node name="Moneda" parent="." instance=ExtResource("14_t207y")]
+position = Vector2(152, 32)
+
+[node name="Moneda2" parent="." instance=ExtResource("14_t207y")]
+position = Vector2(56, 104)
+
+[node name="Moneda3" parent="." instance=ExtResource("14_t207y")]
+position = Vector2(-184, -96)
+
+[node name="Bloque_Aplastante2" parent="." instance=ExtResource("15_u35n2")]
+position = Vector2(-72, -104)
+
+[node name="Bloque_Aplastante3" parent="." instance=ExtResource("15_u35n2")]
+position = Vector2(200, 56)
+
+[node name="Bloque_Aplastante" parent="." instance=ExtResource("15_u35n2")]
+position = Vector2(-56, -104)
+
+[node name="CajaDeMadera" parent="." instance=ExtResource("16_nyyai")]
+position = Vector2(-152, -88)
+
+[node name="CajaDeMadera2" parent="." instance=ExtResource("16_nyyai")]
+position = Vector2(-152, -104)
+
+[node name="HieloConMoneda2" parent="." instance=ExtResource("17_8oldf")]
+position = Vector2(136, -72)
+
+[node name="HieloConMoneda" parent="." instance=ExtResource("17_8oldf")]
+position = Vector2(-56, 56)
+
+[node name="LadrilloAgrietado" parent="." instance=ExtResource("18_3cvr1")]
+position = Vector2(152, -72)
+
+[node name="Moneda4" parent="." instance=ExtResource("14_t207y")]
+position = Vector2(24, -88)
+
+[node name="BlockFall" parent="." instance=ExtResource("19_8rfvf")]
+position = Vector2(24, -56)
+
+[node name="BrujaHieloEscoba" parent="." instance=ExtResource("20_ufy23")]
+position = Vector2(-176, -96)
+
+[node name="BrujaHielo" parent="." instance=ExtResource("21_uvf8a")]
+position = Vector2(-24, -8)
+
+[node name="LadrilloAgrietado2" parent="." instance=ExtResource("18_3cvr1")]
+position = Vector2(-184, 104)
+
+[node name="LadrilloAgrietado3" parent="." instance=ExtResource("18_3cvr1")]
+position = Vector2(-184, 120)
+
+[node name="Reja3" parent="." instance=ExtResource("22_ucckg")]
+position = Vector2(8, -8)
+diseno = 1
+
+[node name="Reja" parent="." instance=ExtResource("22_ucckg")]
+position = Vector2(120, 120)

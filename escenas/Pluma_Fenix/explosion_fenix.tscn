@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/Pluma_Fenix/explosion_fenix.gd" id="script"]
+[ext_resource type="AudioStream" path="res://sonidos/pluma_fenix.wav" id="sonido"]
+
+[node name="ExplosionFenix" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Atras" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+hframes = 24
+
+[node name="Frente" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -14)
+hframes = 24
+
+[node name="Sonido" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sonido")
+bus = &"SFX"

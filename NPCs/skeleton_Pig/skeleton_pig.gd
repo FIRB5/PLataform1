@@ -147,9 +147,9 @@ func _morir() -> void:
 		animacion.offset.x = 1.0 if Engine.get_physics_frames() % 6 < 3 else 0.0
 
 func _mago_cerca() -> bool:
-	for mago: Node2D in get_tree().get_nodes_in_group("personajes"):
+	for mago: Node2D in _victimas():
 		var distancia := (mago.global_position - cuerpo.global_position).abs()
-		if not mago._muerto and distancia.x <= alcance_despertar and distancia.y <= ALTURA_DESPERTAR:
+		if distancia.x <= alcance_despertar and distancia.y <= ALTURA_DESPERTAR:
 			return true
 	return false
 
@@ -175,7 +175,8 @@ func _levantarse() -> void:
 func _alguien_encima() -> bool:
 	var caja := _rectangulo(cuerpo)
 	for otro: Node in get_tree().get_nodes_in_group("personajes") + get_parent().get_children():
-		if otro != self and otro is CharacterBody2D and otro.collision_layer != 0:
+		# Con las aliadas nadie choca, asi que no estorban
+		if otro != self and otro is CharacterBody2D and otro.collision_layer != 0 and not otro.is_in_group("aliadas"):
 			var forma: CollisionShape2D = otro.get_node("CollisionShape2D")
 			if caja.intersects(_rectangulo(forma)):
 				return true
@@ -190,3 +191,6 @@ func _quemar() -> void:
 # Ya habia revivido: no vuelve otra vez
 func _dejar_tumba() -> void:
 	pass
+
+func se_le_puede_pegar(con_hielo: bool) -> bool:
+	return not _inmune and super(con_hielo)

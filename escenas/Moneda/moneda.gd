@@ -10,12 +10,15 @@ var reposo: Vector2
 
 const CAPA_SOLIDO = 1
 const CAPA_DANO = 2
+const CAPA_JUGADOR = 4
 const RADIO = 7.0
+const BLOQUE = 16.0
 const ALTURA_SOBRE_SUELO = 13.0 # Con el vaiven baja 5 pixeles y no llega a tocar el suelo
 const ALTURA_BRINCO = 18.0
 
 var _cargada: bool = false # La lleva un puerco
 var _cayendo: bool = false
+var _congelada: bool = false # Esta dentro de un bloque de hielo por un disparo
 var _tween: Tween
 
 # Called when the node enters the scene tree for the first time.
@@ -38,11 +41,15 @@ func _physics_process(_delta: float) -> void:
 			_caer_desde(reposo, reposo, cuerpo)
 			return
 	
-func _recogida(_body):
-	if _cargada:
+func _recogida(quien):
+	# Las aliadas pasan sin tomarla: solo cuentan las que junta el mago
+	if _cargada or quien.is_in_group("aliadas"):
 		return
 
-	contenedor_monedas.moneda_recogida()
+	if contenedor_monedas:
+		contenedor_monedas.moneda_recogida()
+	else:
+		push_warning("%s no cuenta para ganar: el nivel no tiene ContenedorMonedas" % name)
 	reproductor.reparent(get_parent())
 	reproductor.play()
 	queue_free()
@@ -75,7 +82,46 @@ func soltar(mano: Vector2, cuerpo: Vector2, bloque: Node2D = null) -> void:
 	show()
 	area_2d.set_deferred("monitoring", true)
 	set_physics_process(true)
-	_caer_desde(mano, cuerpo, bloque)
+	if _congelada:
+		# Se queda flotando donde estaba antes del disparo
+		_congelada = false
+		global_position = reposo
+		_iniciar_animacion()
+	else:
+		_caer_desde(mano, cuerpo, bloque)
+
+
+# La llama la bola azul al tocarla: queda dentro de un bloque de hielo solido, y sale cuando lo derriten o lo
+# rompen. Si no se puede congelar, la bola sigue de largo
+func congelar() -> bool:
+	if not libre():
+		return false
+	var lugar := _lugar_del_hielo()
+	# Encima del mago o de un puerco no, porque los dejaria atorados adentro
+	for choque in _choques(lugar, BLOQUE / 2.0, CAPA_SOLIDO | CAPA_JUGADOR):
+		if choque.collider is CharacterBody2D and not choque.collider.is_in_group("aliadas"):
+			return false
+
+	_congelada = true
+	tomar()
+	# Con load y no preload, porque el bloque tambien carga la escena de la moneda
+	var hielo: Node2D = load("res://escenas/Bloques/hielo_con_moneda.tscn").instantiate()
+	hielo.encerrar(self)
+	# La bola avisa a media fisica, y ahi no se puede agregar algo solido
+	_poner_hielo.call_deferred(hielo, lugar)
+	return true
+
+
+func _poner_hielo(hielo: Node2D, lugar: Vector2) -> void:
+	get_parent().add_child(hielo)
+	hielo.global_position = lugar
+	hielo.sonido_choque.play()
+
+
+# Si flota cerca del piso, el bloque se apoya en el. Si no, se queda en el aire
+func _lugar_del_hielo() -> Vector2:
+	var suelo := _rayo(reposo, reposo + Vector2.DOWN * BLOQUE, null)
+	return Vector2(reposo.x, suelo.position.y - BLOQUE / 2.0) if suelo else reposo
 
 
 func _caer_desde(inicio: Vector2, centro: Vector2, bloque: Node2D) -> void:

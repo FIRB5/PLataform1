@@ -2,13 +2,17 @@ extends CharacterBody2D
 
 # De lado sale horizontal y baja en parabola hasta tocar el suelo en su destino.
 # Hacia arriba sube frenandose, se voltea y cae.
-# Mata al mago por estar en la capa Damage, igual que las trampas
+# Mata al mago por estar en la capa Damage, igual que las trampas.
+# Atraviesa a los otros puercos y las plataformas delgadas
 
 @export var velocidad: float = 100.0 # Pixeles por segundo, siempre en horizontal
 @export var tiempo_en_suelo: float = 0.5 # Segundos que se queda tirada antes de desaparecer
 
 const PUERCO = preload("res://NPCs/green_Pig/green_pig.gd")
 const TIEMPO_VIDA = 6.0 # Por si se cae del nivel
+# Capa 6: las plataformas delgadas, fijas o moviles. Las bolas del mago tambien las atraviesan
+const CAPA_PLATAFORMA = 1 << 5
+const MARGEN_PLATAFORMA = 4.0 # Pixeles. Mas de lo que se mueve una plataforma en un cuadro
 
 var _direccion: int = -1 # -1 izquierda, 1 derecha. El sprite original mira a la izquierda
 var _gravedad: float = 0.0
@@ -59,6 +63,7 @@ func _physics_process(delta: float) -> void:
 		dibujo.flip_h = velocity.y > 0.0
 
 func _avanzar(tramo: Vector2) -> void:
+	_ignorar_plataformas(tramo)
 	var choque := move_and_collide(tramo)
 	# A los otros puercos los atraviesa sin hacerles nada
 	while choque and choque.get_collider() is PUERCO:
@@ -72,6 +77,18 @@ func _avanzar(tramo: Vector2) -> void:
 		velocity.y = 0.0
 	else:
 		_caer()
+
+# Antes de tocarlas: una plataforma que sube la empujaria sin que cuente como choque.
+# Con el RID, porque las plataformas fijas son del mismo mapa que los muros
+func _ignorar_plataformas(tramo: Vector2) -> void:
+	var consulta := PhysicsShapeQueryParameters2D.new()
+	consulta.shape = forma.shape
+	consulta.transform = forma.global_transform
+	consulta.motion = tramo
+	consulta.margin = MARGEN_PLATAFORMA
+	consulta.collision_mask = CAPA_PLATAFORMA
+	for plataforma in get_world_2d().direct_space_state.intersect_shape(consulta):
+		PhysicsServer2D.body_add_collision_exception(get_rid(), plataforma.rid)
 
 # Ya en el suelo o contra una pared no hace dano
 func _caer() -> void:
