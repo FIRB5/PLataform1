@@ -1,0 +1,11 @@
+{
+	// Publica web/public en https://fireb.dev con cada push a main
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "plataform1",
+	"compatibility_date": "2026-12-31",
+	"assets": { "directory": "./web/public" },
+	// Solo se abre desde fireb.dev, no desde una direccion *.workers.dev
+	"routes": [{ "pattern": "fireb.dev", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": false
+}

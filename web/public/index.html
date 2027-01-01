@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fireb: juega The Game en tu navegador</title>
+<meta name="description" content="Portafolio de fireb. Juega The Game aquí mismo: un mago, su fuego y cinco niveles de calabozo.">
+<meta name="theme-color" content="#121967">
+<meta property="og:title" content="fireb: juega The Game en tu navegador">
+<meta property="og:description" content="Un mago, su fuego y cinco niveles de calabozo. Se juega sin instalar nada.">
+<meta property="og:image" content="https://fireb.dev/img/portada.png">
+<meta property="og:url" content="https://fireb.dev/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="letra-fireb.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#juego">Ir al juego</a>
+
+<header class="entrada">
+	<h1 class="fuego">fireb</h1>
+	<p>Hago videojuegos. Este es el más nuevo y se juega aquí mismo, sin instalar nada.</p>
+</header>
+
+<main>
+	<section class="escenario" id="juego" data-estado="apagado" aria-label="The Game">
+		<span class="brasero" aria-hidden="true"></span>
+		<div class="cuarto">
+			<div class="portada">
+				<h2 class="fuego">The Game</h2>
+				<p>Un mago, su fuego y cinco niveles de calabozo.</p>
+				<button class="jugar" type="button">Jugar</button>
+				<p class="nota">Descarga 11 MB</p>
+			</div>
+			<div class="carga" hidden>
+				<span class="medidor" aria-hidden="true"></span>
+				<p role="status"></p>
+			</div>
+		</div>
+		<span class="brasero" aria-hidden="true"></span>
+		<div class="barra" hidden>
+			<p>Si las teclas no responden, haz clic en el juego.</p>
+			<button class="completa" type="button">Pantalla completa</button>
+		</div>
+		<div class="tactil" hidden>
+			<div class="opciones">
+				<button class="cerrar" type="button" tabindex="-1">Salir</button>
+				<button type="button" tabindex="-1" data-tecla="KeyF">Reiniciar (mantén)</button>
+				<button type="button" tabindex="-1" data-tecla="KeyY">Pausa</button>
+			</div>
+			<p class="gira">Acuesta el celular para ver el juego más grande.</p>
+			<div class="cruz" role="img" aria-label="Cruceta para moverte">
+				<span data-tecla="ArrowUp">↑</span>
+				<span data-tecla="ArrowLeft">←</span>
+				<span data-tecla="ArrowRight">→</span>
+				<span data-tecla="ArrowDown">↓</span>
+			</div>
+			<div class="acciones">
+				<button type="button" tabindex="-1" data-tecla="ShiftLeft"><img src="img/pose.png" width="48" height="28" alt="">Pose</button>
+				<button type="button" tabindex="-1" data-tecla="Space"><img src="img/esquivar.png" width="28" height="28" alt="">Esquivar</button>
+				<button type="button" tabindex="-1" data-tecla="KeyQ"><b>Q</b>Fuego</button>
+				<button class="grande saltar-mago" type="button" tabindex="-1" data-tecla="KeyW"><b>W</b>Saltar</button>
+				<button class="grande" type="button" tabindex="-1" data-tecla="KeyE"><b>E</b>Atacar</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="sala controles" aria-labelledby="t-controles">
+		<h2 id="t-controles">Controles</h2>
+		<div>
+			<h3>A pie</h3>
+			<dl>
+				<div><dt><kbd aria-label="Flecha izquierda">←</kbd><kbd aria-label="Flecha derecha">→</kbd></dt><dd>Caminar</dd></div>
+				<div><dt><kbd>W</kbd></dt><dd>Saltar</dd></div>
+				<div><dt><kbd>E</kbd></dt><dd>Atacar</dd></div>
+				<div><dt><kbd>Q</kbd></dt><dd>Cambiar de fuego</dd></div>
+				<div><dt><kbd aria-label="Flecha arriba">↑</kbd></dt><dd>Entrar a la tienda y comprar</dd></div>
+				<div><dt><kbd>F</kbd></dt><dd>Reiniciar el nivel (mantén)</dd></div>
+				<div><dt><kbd>Y</kbd></dt><dd>Pausa</dd></div>
+			</dl>
+		</div>
+		<div>
+			<h3>En la escoba</h3>
+			<dl>
+				<div><dt><kbd>W</kbd></dt><dd>Subirte, junto a una bruja</dd></div>
+				<div><dt><kbd aria-label="Flecha izquierda">←</kbd><kbd aria-label="Flecha arriba">↑</kbd><kbd aria-label="Flecha abajo">↓</kbd><kbd aria-label="Flecha derecha">→</kbd></dt><dd>Volar</dd></div>
+				<div><dt><kbd>Espacio</kbd></dt><dd>Esquivar</dd></div>
+				<div><dt><kbd>Shift</kbd></dt><dd>Cambiar de pose</dd></div>
+				<div><dt><kbd aria-label="Flecha abajo">↓</kbd><kbd>W</kbd></dt><dd>Soltarte</dd></div>
+				<div><dt><kbd aria-label="Flecha arriba">↑</kbd><kbd>W</kbd></dt><dd>Bajar de un salto</dd></div>
+			</dl>
+		</div>
+		<p>También funciona con control: el juego te enseña los botones cuando lo conectas. En el celular salen botones en la pantalla.</p>
+	</section>
+
+	<section aria-labelledby="t-niveles">
+		<h2 class="letrero" id="t-niveles">Cinco niveles</h2>
+		<ol class="niveles">
+			<li class="sala">
+				<div class="texto">
+					<h3>1. El calabozo</h3>
+					<p>Pasa junto a una antorcha para encender tu bastón. El fuego se acaba, así que ubica la siguiente.</p>
+				</div>
+				<div class="suelo" aria-hidden="true">
+					<i class="bicho mago"></i><i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i>
+				</div>
+			</li>
+			<li class="sala">
+				<div class="texto">
+					<h3>2. La guardia roja</h3>
+					<p>Los puercos rojos paran tu fuego con el escudo si les disparas de frente.</p>
+				</div>
+				<div class="suelo" aria-hidden="true">
+					<i class="bicho puerco-rojo"></i><i class="bicho puerco-rojo"></i><i class="bicho puerco-rojo"></i><i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i>
+				</div>
+			</li>
+			<li class="sala con-picos">
+				<div class="texto">
+					<h3>3. La cueva de picos</h3>
+					<p>Hay picos casi en todos lados y diez paredes que se lanzan contra ti.</p>
+				</div>
+				<div class="suelo" aria-hidden="true">
+					<i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i><i class="bicho puerco-verde"></i>
+				</div>
+			</li>
+			<li class="sala">
+				<div class="texto">
+					<h3>4. Los ballesteros</h3>
+					<p>Tres ballesteros te apuntan mientras cruzas plataformas que suben y bajan.</p>
+				</div>
+				<div class="suelo" aria-hidden="true">
+					<i class="bicho ballestero"></i><i class="bicho ballestero"></i><i class="bicho ballestero"></i><i class="bicho puerco-rojo"></i>
+				</div>
+			</li>
+			<li class="sala final">
+				<div class="texto">
+					<h3>5. Vuelo de brujas</h3>
+					<p>Las brujas y la princesa están de tu lado; todos los demás, no. Súbete a la escoba de la bruja de hielo y cruza volando.</p>
+				</div>
+				<div class="aire" aria-hidden="true">
+					<i class="bicho bruja-hielo"></i><i class="bicho vampiro"></i><i class="bicho murcielago"></i><i class="bicho vampiro"></i>
+				</div>
+				<div class="suelo" aria-hidden="true">
+					<i class="bicho bruja-fuego"></i><i class="bicho princesa"></i><i class="bicho puerco-cafe"></i><i class="bicho ballestero"></i><i class="bicho ballestero extra"></i><i class="bicho jabali-fuego"></i><i class="bicho jabali"></i>
+				</div>
+			</li>
+		</ol>
+	</section>
+
+	<section class="sala tienda" aria-labelledby="t-tienda">
+		<img src="img/puerta.png" width="88" height="152" alt="Puerta abierta con marco dorado">
+		<div class="texto">
+			<h2 id="t-tienda">Una tienda que casi nunca está</h2>
+			<p>Cada vez que empiezas un nivel hay 1 de 8 de que aparezca esta puerta. Adentro puedes gastar tus monedas en un escudo, una alforja o una pluma de fénix que te revive.</p>
+		</div>
+	</section>
+
+	<section class="sala" aria-labelledby="t-hecho">
+		<div class="texto">
+			<h2 id="t-hecho">Cómo se hizo</h2>
+			<p>Empezó siguiendo un tutorial de Godot. Después le fui sumando enemigos, brujas, una tienda y más niveles.</p>
+			<p>Está hecho en Godot 4.5 con GDScript. Puedes ver <a href="https://github.com/FIRB5/PLataform1">el código en GitHub</a>.</p>
+		</div>
+	</section>
+</main>
+
+<script src="pagina.js"></script>
+</body>
+</html>

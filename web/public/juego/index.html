@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Game</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+	html, body { margin: 0; height: 100%; background: #0a0104; overflow: hidden; }
+	canvas { display: block; outline: none; touch-action: none; }
+	#estado { position: fixed; inset: auto 0 12%; margin: 0; text-align: center; color: #f3effa; font: 16px/1.6 Verdana, Geneva, sans-serif; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<p id="estado" role="status"></p>
+<noscript>El juego necesita JavaScript.</noscript>
+<script src="index.js"></script>
+<script>
+(() => {
+	// El motor pesa 36 MiB y Cloudflare acepta 25 por archivo: se sube comprimido y se abre aqui
+	const pedir = window.fetch.bind(window);
+	window.fetch = async (recurso, opciones) => {
+		if (!String(recurso.url || recurso).endsWith('index.wasm')) return pedir(recurso, opciones);
+		const respuesta = await pedir('index.wasm.bin', opciones);
+		if (!respuesta.ok) return respuesta;
+		return new Response(respuesta.body.pipeThrough(new DecompressionStream('gzip')), {
+			headers: { 'Content-Type': 'application/wasm' },
+		});
+	};
+
+	// El motor solo oye las teclas si el foco esta en el canvas, no en la pagina que lo contiene
+	const canvas = document.getElementById('canvas');
+	window.addEventListener('focus', () => canvas.focus());
+
+	const dentro = window.parent !== window; // Dentro de la pagina de inicio, ella dibuja la carga
+	const estado = document.getElementById('estado');
+	const avisar = (tipo, valor) => {
+		if (dentro) window.parent.postMessage({ juego: tipo, valor }, location.origin);
+	};
+	const fallar = (error) => {
+		console.error(error);
+		if (!dentro) estado.textContent = 'El juego no cargó. Revisa tu conexión y vuelve a abrir la página.';
+		avisar('error');
+	};
+
+	if (!('DecompressionStream' in window) || Engine.getMissingFeatures({ threads: false }).length) {
+		if (!dentro) estado.textContent = 'Este navegador no puede abrir el juego. Actualízalo o prueba con otro.';
+		avisar('sin-soporte');
+		return;
+	}
+
+	new Engine({
+		args: [], canvasResizePolicy: 2, executable: 'index', focusCanvas: true, gdextensionLibs: [],
+		fileSizes: { 'index.pck': 1560936, 'index.wasm': 38034280 },
+	}).startGame({
+		onProgress(actual, total) {
+			if (!total) return;
+			if (!dentro) estado.textContent = `Cargando ${Math.round(actual / total * 100)} %`;
+			avisar('progreso', actual / total);
+		},
+		onExit() { avisar('salio'); },
+	}).then(() => { estado.remove(); canvas.focus(); avisar('listo'); }, fallar);
+})();
+</script>
+</body>
+</html>

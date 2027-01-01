@@ -1,0 +1,387 @@
+/* La pagina es un corte del calabozo: el fondo es la pared y cada sala es un hueco en ella. */
+@font-face {
+	font-family: "Letra fireb";
+	src: url("letra-fireb.ttf") format("truetype");
+	font-display: swap;
+}
+
+:root {
+	--noche: #0a0104;
+	--muro: #121967;
+	--morado: #412278;
+	--hueso: #f3effa;
+	--lavanda: #c3bce0;
+	--llama: #ffd66e;
+	/* Los mismos seis colores de las letras del menu del juego */
+	--fuego: linear-gradient(#ffecaa 0 16.6%, #ffd66e 0 33.3%, #faaa46 0 50%, #e87434 0 66.6%, #c84628 0 83.3%, #962a22 0);
+	--e: 3; /* Pixeles de pantalla por pixel de dibujo */
+	--orilla: clamp(12px, 4vw, 48px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding-bottom: 96px;
+	color: var(--hueso);
+	background: var(--muro) url("img/ladrillo.png") 50% 0 / 1152px auto;
+	image-rendering: pixelated;
+	font: 16px/1.65 Verdana, "DejaVu Sans", Geneva, sans-serif;
+}
+
+/* La letra pixel mide 10 pixeles: solo se ve nitida en multiplos de 10 */
+h1, h2, h3, kbd, button, .carga p {
+	font-family: "Letra fireb", Verdana, sans-serif;
+	font-weight: 400;
+	line-height: 1.1;
+}
+h1, h2, h3, p, dl, ol { margin: 0; }
+h2 { font-size: 40px; text-wrap: balance; }
+h3 { font-size: 30px; }
+p { max-width: 58ch; }
+a { color: var(--llama); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 4px solid var(--llama); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.fuego {
+	/* Las mayusculas ocupan los 7 pixeles de abajo de los 10 que mide la letra */
+	background: var(--fuego) 0 100% / 100% 70% no-repeat;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	line-height: 1;
+	filter: drop-shadow(0 4px 0 #2b0a10);
+}
+
+.saltar { position: absolute; left: -999px; z-index: 3; padding: 12px 16px; background: var(--noche); }
+.saltar:focus { left: 12px; top: 12px; }
+
+/* ---------- Entrada ---------- */
+.entrada {
+	position: relative;
+	z-index: 1; /* El resplandor no debe tapar las letras */
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 16px 48px;
+	width: var(--ancho-juego);
+	margin: 0 auto;
+	padding: 20px 0 24px;
+}
+.entrada h1 { font-size: 80px; }
+.entrada p { max-width: 44ch; text-wrap: balance; }
+
+/* ---------- El juego ---------- */
+:root { --ancho-juego: min(1152px, 100vw - 2 * 168px, (100svh - 190px) * 16 / 9); }
+
+.escenario {
+	position: relative;
+	isolation: isolate; /* El resplandor queda detras de todo, pero delante de la pared */
+	overflow-x: clip;
+	display: grid;
+	grid-template-columns: 1fr var(--ancho-juego) 1fr;
+	align-items: end;
+	margin-bottom: 48px;
+}
+.cuarto {
+	position: relative;
+	z-index: 1;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--noche);
+	box-shadow: 0 0 0 4px #0b0f45;
+}
+.cuarto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.portada, .carga {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	padding: 24px;
+	text-align: center;
+}
+.portada { background: linear-gradient(rgb(10 1 4 / .72) 0 0), url("img/portada.png") 50% / cover; }
+.portada h2 { font-size: 80px; }
+.portada p { padding: 2px 10px; background: var(--noche); }
+.nota { color: var(--lavanda); font-size: 14px; }
+
+button { cursor: pointer; border: 0; border-radius: 0; }
+.jugar {
+	margin-top: 8px;
+	padding: 14px 40px 18px;
+	font-size: 40px;
+	color: #2b0a10;
+	background: var(--llama);
+	box-shadow: inset 0 -8px 0 #e87434;
+}
+.jugar:hover { background: #ffecaa; }
+.jugar:active { padding-block: 18px 14px; box-shadow: inset 0 -4px 0 #e87434; }
+
+.carga { background: var(--noche); z-index: 1; }
+.carga p { font-size: 30px; }
+.medidor {
+	--fila: 9;
+	width: 128px;
+	height: 192px;
+	background: url("img/medidor.png") 0 calc(var(--fila) * -192px) / 1024px auto;
+	animation: medidor .8s steps(8) infinite;
+}
+@keyframes medidor { to { background-position-x: -1024px; } }
+
+/* Braseros: apagados al llegar; «Jugar» los enciende */
+.brasero {
+	position: relative;
+	justify-self: center;
+	width: 128px;
+	height: 192px;
+	background: url("img/antorcha-apagada.png") 0 0 / auto 100%;
+}
+.brasero::before {
+	/* El resplandor del juego: circulos parejos, sin difuminar */
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 720px;
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	background: radial-gradient(circle closest-side, rgb(250 170 70 / .34) 0 30%, rgb(232 116 52 / .24) 0 52%, rgb(200 70 40 / .16) 0 76%, rgb(150 42 34 / .1) 0 100%, transparent 0);
+	opacity: 0;
+	pointer-events: none;
+	z-index: -1;
+}
+.brasero.prende { background-image: url("img/antorcha-prende.png"); animation: brasero-prende .6s steps(6) both; }
+.brasero.arde { background-image: url("img/antorcha-arde.png"); animation: brasero-arde .8s steps(8) infinite; }
+.brasero.prende::before { opacity: .6; }
+.brasero.arde::before { opacity: 1; }
+@keyframes brasero-prende { to { background-position-x: -768px; } }
+@keyframes brasero-arde { to { background-position-x: -1024px; } }
+
+.barra {
+	grid-column: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding-top: 16px;
+}
+.completa { padding: 8px 14px 10px; font-size: 20px; color: #1e0c2a; background: var(--hueso); box-shadow: inset 0 -4px 0 #aaa3c4; }
+.completa:hover { background: #fff; }
+
+/* ---------- Salas ---------- */
+.sala {
+	position: relative;
+	max-width: 1248px;
+	margin: 0 max(var(--orilla), (100vw - 1248px) / 2) 48px;
+	padding: 40px clamp(16px, 4vw, 48px);
+	background: var(--noche) url("img/cueva.png") 50% 0 / 1152px auto;
+	box-shadow: 0 0 0 4px #0b0f45;
+}
+.texto { display: grid; gap: 12px; justify-items: start; }
+/* Los ladrillos morados no deben pasar por detras de las letras */
+.texto > *, .controles > * { background-color: var(--noche); box-shadow: 0 0 0 8px var(--noche); }
+.letrero { max-width: 1248px; margin: 88px max(var(--orilla), (100vw - 1248px) / 2) 28px; font-size: 60px; }
+
+.controles { display: grid; grid-template: auto 1fr / 1fr 1fr 1fr; gap: 24px 40px; align-items: start; }
+.controles > h2 { justify-self: start; }
+.controles > p { grid-column: 1; grid-row: 2; }
+.controles > div { grid-row: 1 / 3; }
+.controles h3 { margin-bottom: 16px; font-size: 20px; color: var(--llama); }
+.controles dl { display: grid; gap: 10px; }
+.controles dl div { display: flex; align-items: center; gap: 14px; }
+.controles dt { display: flex; gap: 6px; }
+.controles dd { margin: 0; }
+kbd {
+	min-width: 40px;
+	padding: 6px 10px 12px;
+	font-size: 20px;
+	text-align: center;
+	color: #1e0c2a;
+	background: var(--hueso);
+	box-shadow: inset 0 -5px 0 #aaa3c4;
+}
+
+/* ---------- Niveles ---------- */
+.niveles { padding: 0; list-style: none; }
+.niveles .sala { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; min-height: 216px; padding-bottom: 0; }
+.niveles .texto { align-content: start; padding-bottom: 40px; }
+.suelo, .aire { display: flex; align-items: end; justify-content: end; gap: calc(var(--e) * 7px); }
+
+.con-picos { padding-top: 88px; }
+.con-picos::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 48px;
+	background: url("img/pinchos.png") 0 0 / 48px 48px repeat-x;
+}
+
+.final .texto { grid-column: 1; }
+.final .aire { align-items: center; }
+.final .suelo { grid-column: 1 / -1; justify-content: space-between; margin-top: 24px; }
+
+.bicho {
+	flex: none;
+	width: calc(var(--w) * var(--e) * 1px);
+	height: calc(var(--h) * var(--e) * 1px);
+	background: 0 0 / calc(var(--w) * var(--n) * var(--e) * 1px) 100% no-repeat;
+	animation: cuadros calc(var(--n) * .11s) steps(var(--n)) infinite;
+	animation-play-state: paused;
+}
+.a-la-vista .bicho { animation-play-state: running; }
+.bicho:nth-child(2) { animation-delay: -.4s; }
+.bicho:nth-child(3) { animation-delay: -.9s; }
+.bicho:nth-child(4) { animation-delay: -.2s; }
+@keyframes cuadros { to { background-position-x: calc(var(--w) * var(--n) * var(--e) * -1px); } }
+
+.mago { --w: 14; --h: 16; --n: 1; background-image: url("img/mago.png"); transform: scaleX(-1); margin-right: auto; }
+.puerco-verde { --w: 19; --h: 19; --n: 11; background-image: url("img/puerco-verde.png"); }
+.puerco-rojo { --w: 23; --h: 19; --n: 11; background-image: url("img/puerco-rojo.png"); }
+.puerco-cafe { --w: 23; --h: 22; --n: 11; background-image: url("img/puerco-cafe.png"); }
+.ballestero { --w: 28; --h: 19; --n: 11; background-image: url("img/ballestero.png"); }
+.vampiro { --w: 31; --h: 17; --n: 8; background-image: url("img/vampiro.png"); }
+.murcielago { --w: 22; --h: 15; --n: 8; background-image: url("img/murcielago.png"); }
+.jabali { --w: 48; --h: 40; --n: 8; background-image: url("img/jabali.png"); }
+.jabali-fuego { --w: 26; --h: 20; --n: 8; background-image: url("img/jabali-fuego.png"); }
+.bruja-fuego { --w: 19; --h: 17; --n: 8; background-image: url("img/bruja-fuego.png"); transform: scaleX(-1); }
+.bruja-hielo { --w: 23; --h: 19; --n: 6; background-image: url("img/bruja-hielo.png"); transform: scaleX(-1); }
+.princesa { --w: 21; --h: 17; --n: 8; background-image: url("img/princesa.png"); transform: scaleX(-1); }
+
+/* ---------- Tienda ---------- */
+.tienda { display: flex; align-items: end; gap: 40px; padding-bottom: 0; }
+.tienda img { flex: none; display: block; }
+.tienda .texto { padding-bottom: 40px; }
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 1100px) {
+	:root { --e: 2; --ancho-juego: calc(100vw - 2 * var(--orilla)); }
+	.escenario { grid-template-columns: 1fr 1fr; padding-inline: var(--orilla); }
+	/* Los braseros pasan a pararse sobre el cuarto */
+	.brasero { width: 64px; height: 96px; }
+	.brasero:first-child { justify-self: start; }
+	.brasero:nth-of-type(2) { grid-row: 1; grid-column: 2; justify-self: end; }
+	.brasero::before { width: 360px; }
+	@keyframes brasero-prende { to { background-position-x: -384px; } }
+	@keyframes brasero-arde { to { background-position-x: -512px; } }
+	.cuarto { grid-row: 2; grid-column: 1 / -1; }
+	.barra { grid-row: 3; grid-column: 1 / -1; }
+	.entrada { padding-bottom: 0; }
+	.controles { grid-template: none / 1fr 1fr; }
+	.controles > h2, .controles > p { grid-column: 1 / -1; grid-row: auto; }
+	.controles > div { grid-row: auto; }
+}
+
+@media (max-width: 700px) {
+	h2 { font-size: 30px; }
+	.entrada { flex-direction: column; align-items: start; padding-top: 16px; }
+	.letrero { margin-top: 64px; font-size: 40px; }
+	.escenario[data-estado="apagado"] .cuarto { aspect-ratio: auto; min-height: 340px; }
+	.portada h2 { font-size: 60px; }
+	.medidor { zoom: .5; }
+	.carga { gap: 8px; }
+	.controles { grid-template-columns: minmax(0, 1fr); }
+	.niveles .sala { grid-template-columns: 1fr; gap: 0; padding-top: 32px; }
+	.niveles .con-picos { padding-top: 76px; }
+	.niveles .texto { padding-bottom: 28px; }
+	.final .aire { justify-content: space-between; }
+	.final .suelo { margin: 20px -12px 0; gap: 0; }
+	.extra { display: none; }
+	.tienda { gap: 20px; flex-direction: column-reverse; align-items: start; }
+	.tienda .texto { padding-bottom: 0; }
+}
+
+/* Celular acostado: que «Jugar» quede a la vista sin bajar */
+@media (orientation: landscape) and (max-height: 500px) {
+	.entrada { flex-direction: row; align-items: center; padding-top: 8px; padding-bottom: 12px; }
+	.entrada h1 { font-size: 50px; }
+	.escenario:not(.en-mano) .brasero { display: none; }
+	.escenario[data-estado="apagado"] .cuarto { aspect-ratio: auto; height: calc(100svh - 100px); min-height: 220px; }
+	.portada { gap: 6px; padding: 8px; }
+	.portada h2 { font-size: 50px; }
+}
+
+/* ---------- Jugar con los dedos: el juego ocupa toda la pantalla del celular ---------- */
+.con-dedos body { overflow: hidden; }
+.en-mano .barra { display: none; }
+.escenario.en-mano {
+	--lado: min(164px, 44vw);
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	grid-template: auto auto 1fr auto / 1fr 1fr;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 12px 20px;
+	background: var(--muro) url("img/ladrillo.png") 50% 0 / 1152px auto;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+.en-mano .tactil { display: contents; }
+.en-mano .cuarto { grid-row: 2; grid-column: 1 / -1; width: calc(100% + 24px); margin-inline: -12px; }
+.en-mano .brasero { grid-row: 3; align-self: end; }
+.en-mano .brasero:first-child { grid-column: 1; }
+.opciones { grid-row: 1; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
+.gira { grid-row: 3; grid-column: 1 / -1; place-self: center; max-width: 19ch; text-align: center; }
+.cruz { grid-row: 4; grid-column: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: var(--lado); aspect-ratio: 1; }
+.acciones {
+	grid-row: 4;
+	grid-column: 2;
+	justify-self: end;
+	align-self: end;
+	display: grid;
+	grid-template: 52px 52px 76px / 1fr 1fr;
+	gap: 6px;
+	width: var(--lado);
+}
+
+.tactil button, .cruz span {
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 2px;
+	padding: 0 0 4px;
+	color: var(--hueso);
+	background: #24104c;
+	box-shadow: inset 0 -4px 0 #150830, 0 0 0 3px #0b0f45;
+	font: 13px/1.2 Verdana, "DejaVu Sans", Geneva, sans-serif;
+	touch-action: none;
+}
+.tactil img { pointer-events: none; height: 28px; width: auto; }
+.tactil b { font: 400 20px/1 "Letra fireb", Verdana, sans-serif; color: var(--llama); }
+.opciones button { min-height: 44px; padding-inline: 12px; }
+.acciones .grande, .cruz span { color: #1e0c2a; background: var(--hueso); box-shadow: inset 0 -6px 0 #aaa3c4, 0 0 0 3px #0b0f45; }
+.acciones .grande b { font-size: 30px; color: inherit; }
+.saltar-mago { grid-column: 1; grid-row: 2 / 4; }
+.cruz span { font: 30px/1 "Letra fireb", Verdana, sans-serif; pointer-events: none; }
+.cruz span:nth-child(1) { grid-area: 1 / 2; }
+.cruz span:nth-child(2) { grid-area: 2 / 1; }
+.cruz span:nth-child(3) { grid-area: 2 / 3; }
+.cruz span:nth-child(4) { grid-area: 3 / 2; }
+.tactil .apretado { color: #2b0a10; background: var(--llama); box-shadow: inset 0 4px 0 #e87434, 0 0 0 3px #0b0f45; }
+.tactil .apretado b { color: inherit; }
+
+@media (orientation: portrait) and (max-height: 640px) {
+	.en-mano .brasero, .gira { display: none; }
+}
+
+@media (orientation: landscape) {
+	.escenario.en-mano { --lado: clamp(128px, 16vw, 164px); grid-template: auto 1fr / var(--lado) minmax(0, 1fr) var(--lado); gap: 8px 12px; padding: 8px 10px 10px; }
+	.en-mano .brasero, .gira { display: none; }
+	.en-mano .cuarto { grid-row: 1 / -1; grid-column: 2; place-self: center; width: min(100%, (100dvh - 18px) * 16 / 9); margin: 0; }
+	.opciones { grid-column: 1; flex-direction: column; gap: 6px; }
+	.opciones button { min-height: min(40px, 11dvh); padding-inline: 2px; }
+	.cruz { grid-row: 2; grid-column: 1; align-self: end; width: min(var(--lado), 100dvh - 180px); }
+	.acciones { grid-row: 1 / -1; grid-column: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bicho, .brasero, .medidor { animation: none !important; }
+}
